@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Local PDF Forge — zero-upload local PDF workbench. Merge, reorder, rotate, extract pages, convert images to PDF, and add page numbers or diagonal watermarks 100% offline in your browser.">
+  <meta name="apple-mobile-web-app-title" content="Local PDF Forge">
+  <meta name="application-name" content="Local PDF Forge">
+  <title>Local PDF Forge</title>
+  <!-- web:head -->
+  <link rel="canonical" href="https://peterkuo.github.io/pdf-forge/">
+  <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/pdf-forge/">
+  <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/pdf-forge/?lang=en">
+  <link rel="alternate" hreflang="zh-TW" href="https://peterkuo.github.io/pdf-forge/?lang=zh-TW">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./vendor/pdf-lib.min.js"></script>
+  <script defer src="./vendor/pdf.min.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M9 15h6"/>
+            <path d="M12 12v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
+            <small class="release" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</small>
+          </div>
+          <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="trust-badge" id="trustBtn" type="button" aria-label="View zero-upload privacy architecture details">
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span aria-hidden="true">🛡️</span>
+        <span class="trust-text-full" data-text="trustFull">Files never leave your device</span>
+        <span class="trust-text-short" data-text="trustShort">Zero Upload</span>
+      </button>
+      <select id="language" aria-label="Language"></select>
+      <button id="help" class="help-btn" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="workspace" id="workspace" data-drop-hint="Drop files to import locally (0 KB uploaded)">
+      <div class="workspace-toolbar">
+        <div class="toolbar-group">
+          <button class="btn" id="btnSelectAll" type="button" data-text="selectAll">Select All</button>
+          <button class="btn" id="btnClearSel" type="button" data-text="clearSel">Clear</button>
+          <button class="btn" id="btnRotateSel" type="button" disabled data-text="rotateSel">Rotate Selected</button>
+          <button class="btn" id="btnUndo" type="button" disabled data-text="undo">Undo</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn mobile-inspector-toggle" id="btnMobileInspector" type="button" aria-expanded="false" aria-controls="inspector" data-text="settingsBtn">Page # &amp; Watermark</button>
+          <button class="btn btn-soft-red" id="btnAddMock" type="button" data-text="addSampleBtn">+ Demo Page</button>
+          <button class="btn btn-import" id="btnUploadReal" type="button" data-text="importFileBtn">Import PDF / Images</button>
+          <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple hidden>
+        </div>
+      </div>
+
+      <div class="hint-strip">
+        <span id="dragHint"><strong data-text="dragHintLead">Drag cards</strong><span data-text="dragHintRest"> to reorder (or use ‹ › on touch). Click a thumbnail to zoom. Everything runs 100% in browser memory.</span></span>
+        <button class="btn btn-xs" id="btnResetDemo" type="button" data-text="resetDemo">Reset Demo</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="page-grid" id="pageGrid"></div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Document settings">
+      <div class="panel-section">
+        <div class="panel-title">
+          <span data-text="sourcesTitle">Loaded Files (click to select)</span>
+          <span id="sourceCountBadge">2 file(s)</span>
+        </div>
+        <div class="file-list" id="fileList"></div>
+        <button type="button" class="dropzone-mini" id="miniDropzone">
+          <strong data-text="dropTitle">+ Drop PDFs or Images Here</strong>
+          <span data-text="dropSub">Lossless PDF merge · JPG / PNG / WebP to page</span>
+        </button>
+      </div>
+
+      <div class="panel-section">
+        <label class="toggle-row" for="togglePageNum">
+          <span>
+            <span class="toggle-label" data-text="pageNumTitle">Auto Page Numbers</span>
+            <span class="toggle-sub" data-text="pageNumSub">Renumbers live as you reorder</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="togglePageNum" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="control-box" id="pageNumBox">
+          <div class="field-label" data-text="formatLabel">Number Format</div>
+          <div class="chip-row" id="pageNumFormats">
+            <button type="button" class="chip active" data-fmt="slash">1 / N</button>
+            <button type="button" class="chip" data-fmt="dash">- 1 -</button>
+            <button type="button" class="chip" data-fmt="page">Page 1</button>
+          </div>
+          <div class="field-label field-label-gap" data-text="posLabel">Alignment</div>
+          <div class="chip-row" id="pageNumPos">
+            <button type="button" class="chip active" data-pos="center" data-text="posCenter">Bottom Center</button>
+            <button type="button" class="chip" data-pos="right" data-text="posRight">Bottom Right</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <label class="toggle-row" for="toggleWatermark">
+          <span>
+            <span class="toggle-label" data-text="wmTitle">Diagonal Watermark</span>
+            <span class="toggle-sub" data-text="wmSub">Applied live to preview &amp; exported PDF</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="toggleWatermark">
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="control-box hidden" id="watermarkBox">
+          <label class="field-label" for="watermarkInput" data-text="wmTextLabel">Watermark Text</label>
+          <input type="text" class="text-input" id="watermarkInput" value="CONFIDENTIAL · INTERNAL" maxlength="40">
+          <div class="chip-row" id="wmPresets">
+            <button type="button" class="chip" data-preset="0">Confidential</button>
+            <button type="button" class="chip" data-preset="1">Approval</button>
+            <button type="button" class="chip" data-preset="2">Draft</button>
+          </div>
+          <label class="field-label field-label-gap" for="wmOpacityRange">
+            <span data-text="wmOpacityLabel">Opacity</span>
+            <span id="wmOpacityVal" dir="ltr">24%</span>
+          </label>
+          <input type="range" class="range-input" id="wmOpacityRange" min="10" max="45" value="24">
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <label class="panel-title" for="outputNameInput" data-text="outputTitle">Output Filename</label>
+        <input type="text" class="text-input" id="outputNameInput" value="2026_Q1_Proposal_merged.pdf" maxlength="120">
+      </div>
+    </aside>
+  </main>
+
+  <div class="floating-bar-wrap">
+    <div class="floating-bar">
+      <div class="bar-status">
+        <span class="bar-status-main" id="barStatusMain">6 pages · 2 selected</span>
+        <span class="bar-status-sub" id="barStatusSub">Page #: ON · Watermark: OFF</span>
+      </div>
+      <div class="bar-actions">
+        <button class="bar-btn-extract" id="btnExportSelected" type="button">Extract Selected (2)</button>
+        <button class="bar-btn-merge" id="btnExportAll" type="button">Merge &amp; Download (6)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button class="toast-undo" id="toastUndoBtn" type="button" data-text="toastUndo">Undo</button>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="exportModalTitle" class="modal-title">Building PDF Locally…</h3>
+        <button class="icon-btn" id="closeExportModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="exportProgressArea" class="export-progress">
+        <div class="progress-meta">
+          <span id="exportStageText"></span>
+          <span id="exportPctText" class="mono-bold" dir="ltr">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="exportProgressFill"></div>
+        </div>
+      </div>
+
+      <div id="exportDoneArea" class="export-done" hidden>
+        <div class="trust-callout">
+          <span aria-hidden="true">🛡️</span>
+          <span id="exportTrustMsg" data-text="exportTrustMsg">Built completely in browser memory. Total network upload: 0 KB.</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-k" data-text="sumPages">Pages</div>
+            <div class="summary-v" id="sumPagesVal">6</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-k" data-text="sumTime">Local Time</div>
+            <div class="summary-v" id="sumTimeVal">0 ms</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-k" data-text="sumSize">File Size</div>
+            <div class="summary-v" id="sumSizeVal">0 KB</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-k" data-text="sumUpload">Uploaded</div>
+            <div class="summary-v green" dir="ltr">0 KB</div>
+          </div>
+        </div>
+        <div class="sum-file-line">
+          <strong data-text="sumFile">Filename: </strong><span id="sumFileName"></span>
+        </div>
+        <p id="downloadNote" class="download-note" hidden data-text="downloadedNote">Download started. Save it anywhere you like.</p>
+        <div class="modal-actions">
+          <button class="btn" id="btnCloseDone" type="button" data-text="closeBtn">Close</button>
+          <button class="btn btn-primary" id="btnTriggerDownload" type="button" data-text="downloadBtn">Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Page Lightbox Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-card preview-modal-card">
+      <div class="modal-head full-width">
+        <div class="preview-head-text">
+          <h3 id="previewTitle" class="modal-title-sm">Page 1 Preview</h3>
+          <div id="previewSub" class="preview-sub"></div>
+        </div>
+        <button class="icon-btn" id="closePreviewModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="preview-stage" id="previewStage"></div>
+      <div class="preview-controls">
+        <button class="btn" id="previewPrevBtn" type="button">‹</button>
+        <button class="btn" id="previewRotateBtn" type="button" data-text="previewRotate">Rotate 90°</button>
+        <button class="btn btn-soft-red" id="previewDeleteBtn" type="button" data-text="previewDelete">Delete Page</button>
+        <button class="btn" id="previewNextBtn" type="button">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust Info Modal -->
+  <div class="modal-backdrop" id="trustModal" role="dialog" aria-modal="true" aria-labelledby="trustModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="trustModalTitle" class="modal-title trust-title" data-text="trustModalTitle">100% Zero-Upload Architecture</h3>
+        <button class="icon-btn" id="closeTrustModal" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="modal-copy" data-text="trustModalBody"></p>
+      <p class="modal-copy" data-text="trustModalTest"></p>
+      <div class="trust-meter">
+        <span data-text="trustStatLabel">Network upload this session</span>
+        <strong class="green mono-bold" dir="ltr">0 KB</strong>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="okTrustModal" type="button" data-text="gotIt">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard webapp-kit Help Dialog -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="share-top">
+      <button id="shareToolBtn" class="btn btn-soft-red" type="button" data-text="shareBtn">Share this tool</button>
+      <span id="shareStatus" class="share-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <h3 data-text="guideTitle">How to use</h3>
+    <p><strong data-text="guideStep1Lead"></strong> <span data-text="guideStep1"></span></p>
+    <p><strong data-text="guideStep2Lead"></strong> <span data-text="guideStep2"></span></p>
+    <p><strong data-text="guideStep3Lead"></strong> <span data-text="guideStep3"></span></p>
+    <p><strong data-text="guideStep4Lead"></strong> <span data-text="guideStep4"></span></p>
+
+    <h3 data-text="privacyTitle">Privacy &amp; browser limits</h3>
+    <p data-text="privacyBody1"></p>
+    <p data-text="privacyBody2"></p>
+
+    <h3 data-text="licensesTitle">Open-source libraries</h3>
+    <p data-text="licensesIntro"></p>
+    <div class="license-links">
+      <a href="./vendor/PDF-LIB-LICENSE.md" target="_blank" rel="noopener noreferrer" dir="ltr">pdf-lib (MIT License)</a>
+      <a href="./vendor/PDFJS-LICENSE.txt" target="_blank" rel="noopener noreferrer" dir="ltr">PDF.js (Apache-2.0 License)</a>
+    </div>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="pdf-forge.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <a class="more-apps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
+    </footer>
+  </dialog>
+</body>
+</html>
