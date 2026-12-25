@@ -29,7 +29,8 @@
 
 ## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
 - **Local 清單（`webapp-kit/webApps.html`）**：已於 2026-12-25 登記 `pdf-forge`（`Local PDF Forge`）並完成刷新。
-- **GitHub 公開目錄（`webApps`）**：待 `peterkuo/pdf-forge` 儲存庫建立並完成 GitHub Pages 部署後同步。
+- **GitHub 公開目錄（`webApps`）**：已於 2026-12-25 收錄為第 52 款（`app51` / `summary51`，`data-beta` 標記，`writingTools` 分類，18 語系名稱與簡介、EN/zh-TW 說明頁、SVG 卡片、`sitemap.xml`），`webApps` 已發布 **`v117`**（commit `d4e7dfd90cb1db0067157ac47a428d81af547c07`，36/36 測試通過，遠端一致）。
+- **`sitemap-sync`（主站總索引）**：因本機連線 `peterkuo.github.io` DNS 解析異常（回傳 `202.39.62.156` 逾時），自動回條狀態為 `pending`（`check-or-dispatch-failed`），待網路恢復後可在乾淨 `webApps` `main` 重跑 `node tools/publish.mjs` 補驗。
 
 ## 本機預覽、測試、建置及發布指令
 - 產生圖示：`node tools/icons.mjs`
@@ -44,6 +45,7 @@
 
 ## 如何查核線上版本與本機待發布內容
 - 正式站檢視 `https://peterkuo.github.io/pdf-forge/version.js` 與頁首 `v001 · Beta by TaiOne`。
+- 2026-12-25 查核結果：GitHub Pages API 確認 `status: built`、`state: success`、`https_enforced: true`；直連 GitHub Pages 官方邊緣節點 `185.199.108.153` 確認 `version.js` 為 `const RELEASE = 'v001';`、`offline.html` 為 `HTTP 200 OK`（2,092,237 bytes）。（註：本機與 `8.8.8.8` DNS 當時解析至 `202.39.62.156` 並逾時。）
 - 本機以 `git status` 與 `git ls-remote origin refs/heads/main` 比對。
 
 ## 統計、搜尋驗證及索引狀態
