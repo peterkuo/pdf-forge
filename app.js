@@ -4,13 +4,77 @@
 // Zero network uploads; all files stay strictly in browser memory.
 
 const STORAGE_LANG_KEY = 'pdf-forge.language';
+const STORAGE_PREFS_KEY = 'pdf-forge.prefs';
+const PREFS_SCHEMA_VERSION = 1;
+const VALID_PAGE_NUM_FORMATS = ['slash', 'dash', 'page'];
+const VALID_PAGE_NUM_POS = ['center', 'right'];
 const PUBLIC_SHARE_URL = 'https://peterkuo.github.io/pdf-forge/';
+const TOAST_SHORT_MS = 1800;
+const TOAST_UNDO_MS = 4200;
 const SOURCE_PALETTE = ['#E11D48', '#2563EB', '#D97706', '#7C3AED', '#059669', '#0284C7'];
 const A4_W = 595.28;
 const A4_H = 841.89;
 const MAX_HISTORY = 20;
 const THUMB_MAX_WIDTH = 360;
 const PREVIEW_MAX_WIDTH = 900;
+
+// Defensive persistence helpers: only UI preferences are stored (never files or watermark text).
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.schemaVersion !== PREFS_SCHEMA_VERSION) return null;
+    return {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: parsed.lang === 'auto' ? 'auto' : (matchLanguage(parsed.lang) || null),
+      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : true,
+      pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(parsed.pageNumFormat) ? parsed.pageNumFormat : 'slash',
+      pageNumPos: VALID_PAGE_NUM_POS.includes(parsed.pageNumPos) ? parsed.pageNumPos : 'center'
+    };
+  } catch {
+    return null;
+  }
+}
+
+function savePrefs(langChoice) {
+  let lang = langChoice;
+  if (!lang) {
+    try { lang = el.language?.value || 'auto'; } catch { lang = 'auto'; }
+  }
+  const payload = {
+    schemaVersion: PREFS_SCHEMA_VERSION,
+    lang: lang === 'auto' ? 'auto' : (matchLanguage(lang) || 'auto'),
+    pageNumEnabled: Boolean(state.pageNumEnabled),
+    pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(state.pageNumFormat) ? state.pageNumFormat : 'slash',
+    pageNumPos: VALID_PAGE_NUM_POS.includes(state.pageNumPos) ? state.pageNumPos : 'center'
+  };
+  try { localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(payload)); } catch {}
+}
+
+// Global error escape hatch (keeps screen responsive instead of failing silently).
+function showFatalFallback() {
+  const box = document.getElementById('fatalFallback');
+  if (!box) return;
+  const dict = (typeof messages !== 'undefined' && messages[document.documentElement.lang]) ||
+    (typeof messages !== 'undefined' ? messages.en : null);
+  if (dict) {
+    const titleNode = document.getElementById('fatalTitle');
+    const bodyNode = document.getElementById('fatalBody');
+    if (titleNode && dict.fatalTitle) titleNode.textContent = dict.fatalTitle;
+    if (bodyNode && dict.fatalBody) bodyNode.textContent = dict.fatalBody;
+  }
+  box.hidden = false;
+}
+
+window.addEventListener('error', event => {
+  if (event && event.target && event.target !== window) return;
+  showFatalFallback();
+});
+
+window.addEventListener('unhandledrejection', () => {
+  showFatalFallback();
+});
 
 // Global reference used by site.js to avoid auto-reloading over imported files.
 function hasImportedFiles() {
@@ -198,6 +262,11 @@ const el = {
   helpDialog: document.getElementById('helpDialog'),
   shareToolBtn: document.getElementById('shareToolBtn'),
   shareStatus: document.getElementById('shareStatus'),
+  shareToast: document.getElementById('shareToast'),
+  fatalFallback: document.getElementById('fatalFallback'),
+  fatalReloadBtn: document.getElementById('fatalReloadBtn'),
+  fatalResetBtn: document.getElementById('fatalResetBtn'),
+  fatalDismissBtn: document.getElementById('fatalDismissBtn'),
   pageGrid: document.getElementById('pageGrid'),
   fileList: document.getElementById('fileList'),
   sourceCountBadge: document.getElementById('sourceCountBadge'),
@@ -275,9 +344,27 @@ function fmt(template, vars) {
 function getInitialLangChoice() {
   const param = matchLanguage(new URLSearchParams(location.search).get('lang'));
   if (param) return param;
+  const prefs = loadPrefs();
+  if (prefs?.lang) return prefs.lang;
   let stored = null;
   try { stored = matchLanguage(localStorage.getItem(STORAGE_LANG_KEY)); } catch {}
   return stored || 'auto';
+}
+
+function hydratePrefs() {
+  const prefs = loadPrefs();
+  if (!prefs) return;
+  state.pageNumEnabled = prefs.pageNumEnabled;
+  state.pageNumFormat = prefs.pageNumFormat;
+  state.pageNumPos = prefs.pageNumPos;
+  el.togglePageNum.checked = state.pageNumEnabled;
+  el.pageNumBox.classList.toggle('hidden', !state.pageNumEnabled);
+  document.querySelectorAll('#pageNumFormats .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.fmt === state.pageNumFormat);
+  });
+  document.querySelectorAll('#pageNumPos .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pos === state.pageNumPos);
+  });
 }
 
 function applyLanguageSelection(choice) {
@@ -358,9 +445,11 @@ function setupLanguageDropdown() {
       if (val === 'auto') localStorage.removeItem(STORAGE_LANG_KEY);
       else localStorage.setItem(STORAGE_LANG_KEY, val);
     } catch {}
+    savePrefs(val);
     applyLanguageSelection(val);
   });
 
+  hydratePrefs();
   applyLanguageSelection(initialChoice);
 }
 
@@ -407,13 +496,29 @@ function showBanner(msg, isError) {
 }
 
 let toastTimer = null;
-function showToast(message, showUndoBtn) {
+function showToast(message, showUndoBtn, durationMs) {
   el.toastMsg.textContent = message;
   el.toastUndoBtn.style.display = showUndoBtn ? 'inline-block' : 'none';
   el.toastUndoBtn.textContent = t().toastUndo;
   el.toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, 4200);
+  const wait = typeof durationMs === 'number' ? durationMs : (showUndoBtn ? TOAST_UNDO_MS : 2600);
+  toastTimer = setTimeout(hideToast, wait);
+}
+
+let shareToastTimer = null;
+function showShareToast(message) {
+  el.shareStatus.textContent = message;
+  if (el.helpDialog.open && el.shareToast) {
+    el.shareToast.textContent = message;
+    el.shareToast.classList.add('show');
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => {
+      el.shareToast.classList.remove('show');
+    }, TOAST_SHORT_MS);
+  } else {
+    showToast(message, false, TOAST_SHORT_MS);
+  }
 }
 
 function hideToast() {
@@ -900,6 +1005,7 @@ async function handleLocalFiles(fileList) {
   let importedPagesTotal = 0;
 
   // Snapshot once before importing batch so user can undo the entire import.
+  const prevHistoryLen = state.history.length;
   pushHistory();
 
   for (const file of files) {
@@ -1047,6 +1153,9 @@ async function handleLocalFiles(fileList) {
 
   if (importedPagesTotal > 0) {
     showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+  } else if (state.history.length > prevHistoryLen) {
+    state.history.pop();
+    renderBarAndToolbar();
   }
 }
 
@@ -1392,8 +1501,7 @@ async function shareTool() {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(PUBLIC_SHARE_URL);
-      el.shareStatus.textContent = dict.shareCopied;
-      setTimeout(() => { el.shareStatus.textContent = ''; }, 3500);
+      showShareToast(dict.shareCopied);
       return;
     }
   } catch {}
@@ -1401,11 +1509,28 @@ async function shareTool() {
 }
 
 // ---------- Wire Up Events ----------
-el.version.textContent = typeof RELEASE === 'string' ? RELEASE : 'v001';
+el.version.textContent = typeof RELEASE === 'string' ? RELEASE : 'v002';
 el.help.addEventListener('click', () => {
   if (!el.helpDialog.open) el.helpDialog.showModal();
 });
+el.helpDialog.addEventListener('close', () => {
+  if (el.shareToast) el.shareToast.classList.remove('show');
+});
 el.shareToolBtn.addEventListener('click', shareTool);
+
+if (el.fatalReloadBtn) {
+  el.fatalReloadBtn.addEventListener('click', () => { history.go(0); });
+}
+if (el.fatalResetBtn) {
+  el.fatalResetBtn.addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE_PREFS_KEY); } catch {}
+    try { localStorage.removeItem(STORAGE_LANG_KEY); } catch {}
+    history.go(0);
+  });
+}
+if (el.fatalDismissBtn) {
+  el.fatalDismissBtn.addEventListener('click', () => { el.fatalFallback.hidden = true; });
+}
 
 el.btnSelectAll.addEventListener('click', () => {
   for (const p of state.pages) p.selected = true;
@@ -1465,6 +1590,7 @@ window.addEventListener('drop', e => {
 el.togglePageNum.addEventListener('change', e => {
   state.pageNumEnabled = e.target.checked;
   el.pageNumBox.classList.toggle('hidden', !state.pageNumEnabled);
+  savePrefs();
   renderAll();
 });
 
@@ -1473,6 +1599,7 @@ document.querySelectorAll('#pageNumFormats .chip').forEach(btn => {
     document.querySelectorAll('#pageNumFormats .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.pageNumFormat = btn.dataset.fmt;
+    savePrefs();
     renderAll();
   });
 });
@@ -1482,6 +1609,7 @@ document.querySelectorAll('#pageNumPos .chip').forEach(btn => {
     document.querySelectorAll('#pageNumPos .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.pageNumPos = btn.dataset.pos;
+    savePrefs();
     renderAll();
   });
 });
@@ -1533,6 +1661,9 @@ el.btnExportAll.addEventListener('click', () => runLocalExport(false));
 el.btnExportSelected.addEventListener('click', () => runLocalExport(true));
 el.closeExportModal.addEventListener('click', () => el.exportModal.classList.remove('open'));
 el.btnCloseDone.addEventListener('click', () => el.exportModal.classList.remove('open'));
+el.exportModal.addEventListener('click', e => {
+  if (e.target === el.exportModal && !el.exportDoneArea.hidden) el.exportModal.classList.remove('open');
+});
 el.btnTriggerDownload.addEventListener('click', triggerDownload);
 
 // Preview modal
@@ -1557,10 +1688,33 @@ el.trustModal.addEventListener('click', e => { if (e.target === el.trustModal) e
 
 // Keyboard shortcuts
 window.addEventListener('keydown', e => {
-  const tag = document.activeElement?.tagName;
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+  const active = document.activeElement;
+  const tag = active?.tagName;
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(active?.isContentEditable);
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
     e.preventDefault();
     undo();
+    return;
+  }
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField &&
+      !el.helpDialog.open && !el.previewModal.classList.contains('open') &&
+      !el.exportModal.classList.contains('open') && !el.trustModal.classList.contains('open')) {
+    e.preventDefault();
+    el.helpDialog.showModal();
+    return;
+  }
+  if (el.previewModal.classList.contains('open') && !inField) {
+    if (e.key === 'ArrowLeft') {
+      const idx = state.pages.findIndex(p => p.id === state.previewPageId);
+      if (idx > 0) { e.preventDefault(); openPreview(state.pages[idx - 1].id); }
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      const idx = state.pages.findIndex(p => p.id === state.previewPageId);
+      if (idx >= 0 && idx < state.pages.length - 1) { e.preventDefault(); openPreview(state.pages[idx + 1].id); }
+      return;
+    }
   }
   if (e.key === 'Escape') {
     closePreview();

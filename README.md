@@ -2,7 +2,7 @@
 
 [Open Local PDF Forge](https://peterkuo.github.io/pdf-forge/) · [App Directory](https://peterkuo.github.io/webApps/)
 
-**Local PDF Forge** (`v001 · Beta`) is a free, ad-free, zero-upload local PDF workbench that runs 100% inside your browser memory. Ideal for sensitive documents such as contracts, payslips, ID scans, and business quotes.
+**Local PDF Forge** (`v002 · Beta`) is a free, ad-free, zero-upload local PDF workbench that runs 100% inside your browser memory. Ideal for sensitive documents such as contracts, payslips, ID scans, and business quotes.
 
 ## Features
 
@@ -28,11 +28,12 @@ Works on iPhone, iPad, Android phones and tablets, and desktop browsers.
 - **iPhone / iPad (Safari)**: Tap **Share** → **Add to Home Screen** → **Add**.
 - **Android (Chrome)**: Open **⋮** → **Install** or **Add to Home screen**.
 - **Offline single-file HTML**: Press **Ctrl+S / ⌘S** or open **? → Download offline HTML** to save a standalone `pdf-forge.html` with `pdf-lib` and `PDF.js` embedded inside. The downloaded file stays pinned to its saved version even online.
+- **Keyboard shortcuts**: Press **`?`** for Help, **`←` / `→`** to step through lightbox previews, **`Ctrl/⌘ + Z`** to Undo (up to 20 steps), **`Esc`** to close dialogs, and **`Ctrl/⌘ + S`** to download offline HTML.
 - **Updates**: Browser tabs check for updates automatically on open/reload. Installed Home Screen apps update manually via **? → Check for updates and install** (preserving your work if files are imported).
 
 ## Languages & Limitations
 
-- **Beta v001 UI**: Full interface in **English** and **Traditional Chinese (`zh-TW`)**. Other browser languages fall back cleanly to English.
+- **Beta v002 UI**: Full interface in **English** and **Traditional Chinese (`zh-TW`)**. Other browser languages fall back cleanly to English.
 - **Password-protected PDFs**: Encrypted PDFs are safely detected and skipped; unlock them first before importing.
 - **Large files / RAM**: Thumbnails are capped at `360px` wide to protect mobile memory. For PDFs larger than 80 pages or 50 MB on phones, process in smaller batches.
 
@@ -44,6 +45,7 @@ Requires Node.js 22.15+ (or 24+) and Git.
 node tools/icons.mjs
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
+node tools/smoke.mjs   # requires Playwright (runs automatically in GitHub Actions)
 node tools/preview.mjs 4173
 ```
 

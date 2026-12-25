@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f8fafc">
   <meta name="description" content="Local PDF Forge — zero-upload local PDF workbench. Merge, reorder, rotate, extract pages, convert images to PDF, and add page numbers or diagonal watermarks 100% offline in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Local PDF Forge">
+  <meta property="og:description" content="Local PDF Forge — zero-upload local PDF workbench. Merge, reorder, rotate, extract pages, convert images to PDF, and add page numbers or diagonal watermarks 100% offline in your browser.">
   <meta name="apple-mobile-web-app-title" content="Local PDF Forge">
   <meta name="application-name" content="Local PDF Forge">
   <title>Local PDF Forge</title>
@@ -13,15 +16,24 @@
   <style>
 :root {
   --top-gap: 10px;
-  --bg-workspace: #f8fafc;
-  --bg-surface: #ffffff;
+  /* Shared webapp-kit design tokens */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --accent: #e11d48;
+  --line: #e2e8f0;
+  --radius: 12px;
+  --tap-min: 44px;
+  /* App-scoped aliases */
+  --bg-workspace: var(--bg);
+  --bg-surface: var(--surface);
   --bg-subtle: #f1f5f9;
-  --border: #e2e8f0;
+  --border: var(--line);
   --border-strong: #cbd5e1;
-  --text-main: #0f172a;
+  --text-main: var(--ink);
   --text-muted: #475569;
-  --text-light: #64748b;
-  --primary: #e11d48;
+  --text-light: #526071;
+  --primary: var(--accent);
   --primary-hover: #be123c;
   --primary-soft: #fff1f2;
   --primary-ring: rgba(225, 29, 72, 0.22);
@@ -36,7 +48,7 @@
   --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.16), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
   --radius-sm: 8px;
-  --radius-md: 12px;
+  --radius-md: var(--radius);
   --radius-lg: 16px;
   --radius-pill: 9999px;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -163,7 +175,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  min-height: 38px;
+  min-height: var(--tap-min);
   border-radius: var(--radius-pill);
   background: var(--trust-soft);
   border: 1px solid var(--trust-border);
@@ -179,6 +191,10 @@ body {
 .trust-badge:hover {
   background: #d1fae5;
   transform: translateY(-1px);
+}
+
+.trust-badge:active {
+  transform: scale(0.98);
 }
 
 .trust-text-short {
@@ -202,7 +218,7 @@ body {
 
 #language {
   min-width: 112px;
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 6px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
@@ -220,24 +236,28 @@ body {
 }
 
 .help-btn {
-  width: 38px;
-  height: 38px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   border-radius: 50%;
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-main);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   font-family: inherit;
   display: grid;
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.12s ease;
 }
 
 .help-btn:hover {
   background: var(--bg-subtle);
+}
+
+.help-btn:active {
+  transform: scale(0.95);
 }
 
 /* Main App Layout */
@@ -283,8 +303,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 7px 12px;
-  min-height: 36px;
+  padding: 8px 14px;
+  min-height: var(--tap-min);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
@@ -301,14 +321,18 @@ body {
   background: var(--bg-subtle);
 }
 
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 .btn-xs {
-  padding: 4px 10px;
-  min-height: 30px;
+  padding: 6px 12px;
+  min-height: 38px;
   font-size: 12px;
 }
 
@@ -468,9 +492,9 @@ body {
   cursor: pointer;
   border: none;
   background: transparent;
-  padding: 2px 4px 2px 0;
+  padding: 4px 6px 4px 0;
   font-family: inherit;
-  min-height: 28px;
+  min-height: 34px;
 }
 
 .checkbox-ui {
@@ -656,19 +680,30 @@ body {
 }
 
 .icon-btn {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
   border: 1px solid rgba(203, 213, 225, 0.95);
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--text-main);
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  font-size: 16px;
   font-weight: 700;
-  transition: background 0.14s ease, color 0.14s ease;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.modal-head .icon-btn {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  box-shadow: none;
+  font-size: 20px;
 }
 
 .icon-btn:hover {
@@ -835,6 +870,7 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px;
+  min-height: var(--tap-min);
   border-radius: var(--radius-sm);
   background: var(--bg-workspace);
   border: 1px solid var(--border);
@@ -842,6 +878,7 @@ body {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .file-pill:hover {
@@ -1017,15 +1054,17 @@ body {
 }
 
 .chip {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 6px 12px;
+  min-height: 36px;
   border-radius: 99px;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   color: var(--text-muted);
   font-family: inherit;
   cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
 }
 
 .chip:hover {
@@ -1106,17 +1145,22 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #fff;
   padding: 9px 14px;
-  min-height: 40px;
+  min-height: var(--tap-min);
   border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.14s ease, transform 0.12s ease;
 }
 
 .bar-btn-extract:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.22);
+}
+
+.bar-btn-extract:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .bar-btn-extract:disabled {
@@ -1129,7 +1173,7 @@ body {
   border: 1px solid #fb7185;
   color: #fff;
   padding: 9px 16px;
-  min-height: 40px;
+  min-height: var(--tap-min);
   border-radius: 10px;
   font-size: 13px;
   font-weight: 800;
@@ -1137,10 +1181,15 @@ body {
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
   white-space: nowrap;
+  transition: background 0.14s ease, transform 0.12s ease;
 }
 
 .bar-btn-merge:hover:not(:disabled) {
-  background: #f43f5e;
+  background: var(--primary-hover);
+}
+
+.bar-btn-merge:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .bar-btn-merge:disabled {
@@ -1290,7 +1339,7 @@ body {
 }
 
 .green {
-  color: var(--trust);
+  color: var(--trust-ink);
 }
 
 .progress-track {
@@ -1473,14 +1522,17 @@ dialog::backdrop {
 }
 
 #close {
-  width: 34px;
-  height: 34px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-main);
   font-size: 20px;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .share-top {
@@ -1494,9 +1546,41 @@ dialog::backdrop {
 }
 
 .share-status {
-  font-size: 12.5px;
-  color: var(--trust-ink);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fixed toast rendered inside <dialog> so it floats above ::backdrop without shifting layout */
+.share-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
   font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 120;
+  max-width: calc(100vw - 24px);
+  text-align: center;
+}
+
+.share-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 dialog h3 {
@@ -1528,6 +1612,7 @@ dialog p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: var(--tap-min);
   padding: 9px 14px;
   margin: 12px 0 6px;
   border-radius: var(--radius-sm);
@@ -1555,6 +1640,7 @@ dialog p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: var(--tap-min);
   padding: 9px 14px;
   margin: 6px 0;
   border-radius: var(--radius-sm);
@@ -1722,8 +1808,23 @@ dialog footer .more-apps {
     right: 5px;
   }
   .icon-btn {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
+  }
+  .card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .move-arrows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .arrow-mini {
+    width: 100%;
+    height: 38px;
+    font-size: 16px;
   }
   .floating-bar {
     flex-direction: column;
@@ -1753,6 +1854,64 @@ dialog footer .more-apps {
   }
 }
 
+/* Global Error Escape Hatch */
+.fatal-fallback {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  max-width: 680px;
+  margin: 0 auto;
+  z-index: 150;
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-left-width: 5px;
+  color: #78350f;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fatal-fallback[hidden] {
+  display: none;
+}
+
+.fatal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fatal-copy strong {
+  font-size: 14px;
+  color: #78350f;
+}
+
+.fatal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1770,7 +1929,7 @@ dialog footer .more-apps {
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v002</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -2011,6 +2170,7 @@ dialog footer .more-apps {
       <button id="shareToolBtn" class="btn btn-soft-red" type="button" data-text="shareBtn">Share this tool</button>
       <span id="shareStatus" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <div id="shareToast" class="share-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <h3 data-text="guideTitle">How to use</h3>
     <p><strong data-text="guideStep1Lead"></strong> <span data-text="guideStep1"></span></p>
@@ -2253,8 +2413,20 @@ SOFTWARE.</pre></details>
       <a class="more-apps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
     </footer>
   </dialog>
+
+  <aside id="fatalFallback" class="fatal-fallback" role="alert" aria-live="assertive" hidden>
+    <div class="fatal-copy">
+      <strong id="fatalTitle" data-text="fatalTitle">Something went wrong</strong>
+      <span id="fatalBody" data-text="fatalBody">Your files remain local in memory. Reload or reset saved preferences if needed.</span>
+    </div>
+    <div class="fatal-actions">
+      <button id="fatalReloadBtn" class="btn btn-primary" type="button" data-text="fatalReload">Reload</button>
+      <button id="fatalResetBtn" class="btn" type="button" data-text="fatalReset">Reset Settings</button>
+      <button id="fatalDismissBtn" class="btn" type="button" data-text="fatalDismiss">Dismiss</button>
+    </div>
+  </aside>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 
 </script>
 <script>
@@ -2369,7 +2541,7 @@ const messages = {
     "guideStep1Lead": "Import locally.",
     "guideStep1": "Drag PDFs or JPG / PNG / WebP images into the workspace, or click Import PDF / Images. Password-protected PDFs must be unlocked first.",
     "guideStep2Lead": "Organize visually.",
-    "guideStep2": "Drag cards (or tap ‹ › on touchscreens) to reorder. Use Rotate 90° and Delete freely — Undo (Ctrl/⌘ + Z) restores up to 20 steps.",
+    "guideStep2": "Drag cards (or tap ‹ › on touchscreens) to reorder. Use Rotate 90° and Delete freely — Undo (Ctrl/⌘ + Z) restores up to 20 steps. Press ? for Help, ← / → in preview, Esc to close dialogs, and Ctrl/⌘ + S for offline HTML.",
     "guideStep3Lead": "Number & watermark.",
     "guideStep3": "Toggle page numbers and diagonal watermarks in the side panel (or Page # & Watermark button on phones). Previews update live.",
     "guideStep4Lead": "Merge or extract.",
@@ -2407,7 +2579,12 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "fatalTitle": "Unexpected error detected",
+    "fatalBody": "Your files remain local in memory. You can dismiss to keep working, reload the page, or reset saved settings.",
+    "fatalReload": "Reload",
+    "fatalReset": "Reset Settings",
+    "fatalDismiss": "Dismiss"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2512,7 +2689,7 @@ const messages = {
     "guideStep1Lead": "本機匯入。",
     "guideStep1": "直接拖曳 PDF 或 JPG / PNG / WebP 圖片進工作區，或點「匯入 PDF / 圖片」。加密 PDF 請先解鎖後再匯入。",
     "guideStep2Lead": "視覺化整理。",
-    "guideStep2": "拖曳卡片（手機可點卡片底部 ‹ ›）即可重排，隨時可旋轉 90° 或刪除，誤刪可點「復原」或按 Ctrl/⌘ + Z（最多 20 步）。",
+    "guideStep2": "拖曳卡片（手機可點卡片底部 ‹ ›）即可重排，隨時可旋轉 90° 或刪除，誤刪可點「復原」或按 Ctrl/⌘ + Z（最多 20 步）。支援 ? 開說明、預覽時 ← / → 換頁、Esc 關彈窗與 Ctrl/⌘ + S 下載離線版。",
     "guideStep3Lead": "頁碼與浮水印。",
     "guideStep3": "在右側面板（手機點「頁碼與浮水印」）開關底端頁碼與防盜斜向浮水印，所有縮圖即時預覽。",
     "guideStep4Lead": "無損合併與抽頁。",
@@ -2550,7 +2727,12 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "fatalTitle": "發生未預期的錯誤",
+    "fatalBody": "您的檔案仍只存在本機記憶體中。可先關閉提示繼續操作，或重新載入／重設偏好設定。",
+    "fatalReload": "重新載入",
+    "fatalReset": "重設設定",
+    "fatalDismiss": "關閉"
   },
   "zh-CN": {
     "name": "简体中文", "pastTitle": "历史版本", "pastCurrent": "当前版本",
@@ -2856,13 +3038,77 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 // Zero network uploads; all files stay strictly in browser memory.
 
 const STORAGE_LANG_KEY = 'pdf-forge.language';
+const STORAGE_PREFS_KEY = 'pdf-forge.prefs';
+const PREFS_SCHEMA_VERSION = 1;
+const VALID_PAGE_NUM_FORMATS = ['slash', 'dash', 'page'];
+const VALID_PAGE_NUM_POS = ['center', 'right'];
 const PUBLIC_SHARE_URL = 'https://peterkuo.github.io/pdf-forge/';
+const TOAST_SHORT_MS = 1800;
+const TOAST_UNDO_MS = 4200;
 const SOURCE_PALETTE = ['#E11D48', '#2563EB', '#D97706', '#7C3AED', '#059669', '#0284C7'];
 const A4_W = 595.28;
 const A4_H = 841.89;
 const MAX_HISTORY = 20;
 const THUMB_MAX_WIDTH = 360;
 const PREVIEW_MAX_WIDTH = 900;
+
+// Defensive persistence helpers: only UI preferences are stored (never files or watermark text).
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.schemaVersion !== PREFS_SCHEMA_VERSION) return null;
+    return {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: parsed.lang === 'auto' ? 'auto' : (matchLanguage(parsed.lang) || null),
+      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : true,
+      pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(parsed.pageNumFormat) ? parsed.pageNumFormat : 'slash',
+      pageNumPos: VALID_PAGE_NUM_POS.includes(parsed.pageNumPos) ? parsed.pageNumPos : 'center'
+    };
+  } catch {
+    return null;
+  }
+}
+
+function savePrefs(langChoice) {
+  let lang = langChoice;
+  if (!lang) {
+    try { lang = el.language?.value || 'auto'; } catch { lang = 'auto'; }
+  }
+  const payload = {
+    schemaVersion: PREFS_SCHEMA_VERSION,
+    lang: lang === 'auto' ? 'auto' : (matchLanguage(lang) || 'auto'),
+    pageNumEnabled: Boolean(state.pageNumEnabled),
+    pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(state.pageNumFormat) ? state.pageNumFormat : 'slash',
+    pageNumPos: VALID_PAGE_NUM_POS.includes(state.pageNumPos) ? state.pageNumPos : 'center'
+  };
+  try { localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(payload)); } catch {}
+}
+
+// Global error escape hatch (keeps screen responsive instead of failing silently).
+function showFatalFallback() {
+  const box = document.getElementById('fatalFallback');
+  if (!box) return;
+  const dict = (typeof messages !== 'undefined' && messages[document.documentElement.lang]) ||
+    (typeof messages !== 'undefined' ? messages.en : null);
+  if (dict) {
+    const titleNode = document.getElementById('fatalTitle');
+    const bodyNode = document.getElementById('fatalBody');
+    if (titleNode && dict.fatalTitle) titleNode.textContent = dict.fatalTitle;
+    if (bodyNode && dict.fatalBody) bodyNode.textContent = dict.fatalBody;
+  }
+  box.hidden = false;
+}
+
+window.addEventListener('error', event => {
+  if (event && event.target && event.target !== window) return;
+  showFatalFallback();
+});
+
+window.addEventListener('unhandledrejection', () => {
+  showFatalFallback();
+});
 
 // Global reference used by site.js to avoid auto-reloading over imported files.
 function hasImportedFiles() {
@@ -3050,6 +3296,11 @@ const el = {
   helpDialog: document.getElementById('helpDialog'),
   shareToolBtn: document.getElementById('shareToolBtn'),
   shareStatus: document.getElementById('shareStatus'),
+  shareToast: document.getElementById('shareToast'),
+  fatalFallback: document.getElementById('fatalFallback'),
+  fatalReloadBtn: document.getElementById('fatalReloadBtn'),
+  fatalResetBtn: document.getElementById('fatalResetBtn'),
+  fatalDismissBtn: document.getElementById('fatalDismissBtn'),
   pageGrid: document.getElementById('pageGrid'),
   fileList: document.getElementById('fileList'),
   sourceCountBadge: document.getElementById('sourceCountBadge'),
@@ -3127,9 +3378,27 @@ function fmt(template, vars) {
 function getInitialLangChoice() {
   const param = matchLanguage(new URLSearchParams(location.search).get('lang'));
   if (param) return param;
+  const prefs = loadPrefs();
+  if (prefs?.lang) return prefs.lang;
   let stored = null;
   try { stored = matchLanguage(localStorage.getItem(STORAGE_LANG_KEY)); } catch {}
   return stored || 'auto';
+}
+
+function hydratePrefs() {
+  const prefs = loadPrefs();
+  if (!prefs) return;
+  state.pageNumEnabled = prefs.pageNumEnabled;
+  state.pageNumFormat = prefs.pageNumFormat;
+  state.pageNumPos = prefs.pageNumPos;
+  el.togglePageNum.checked = state.pageNumEnabled;
+  el.pageNumBox.classList.toggle('hidden', !state.pageNumEnabled);
+  document.querySelectorAll('#pageNumFormats .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.fmt === state.pageNumFormat);
+  });
+  document.querySelectorAll('#pageNumPos .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pos === state.pageNumPos);
+  });
 }
 
 function applyLanguageSelection(choice) {
@@ -3210,9 +3479,11 @@ function setupLanguageDropdown() {
       if (val === 'auto') localStorage.removeItem(STORAGE_LANG_KEY);
       else localStorage.setItem(STORAGE_LANG_KEY, val);
     } catch {}
+    savePrefs(val);
     applyLanguageSelection(val);
   });
 
+  hydratePrefs();
   applyLanguageSelection(initialChoice);
 }
 
@@ -3259,13 +3530,29 @@ function showBanner(msg, isError) {
 }
 
 let toastTimer = null;
-function showToast(message, showUndoBtn) {
+function showToast(message, showUndoBtn, durationMs) {
   el.toastMsg.textContent = message;
   el.toastUndoBtn.style.display = showUndoBtn ? 'inline-block' : 'none';
   el.toastUndoBtn.textContent = t().toastUndo;
   el.toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, 4200);
+  const wait = typeof durationMs === 'number' ? durationMs : (showUndoBtn ? TOAST_UNDO_MS : 2600);
+  toastTimer = setTimeout(hideToast, wait);
+}
+
+let shareToastTimer = null;
+function showShareToast(message) {
+  el.shareStatus.textContent = message;
+  if (el.helpDialog.open && el.shareToast) {
+    el.shareToast.textContent = message;
+    el.shareToast.classList.add('show');
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => {
+      el.shareToast.classList.remove('show');
+    }, TOAST_SHORT_MS);
+  } else {
+    showToast(message, false, TOAST_SHORT_MS);
+  }
 }
 
 function hideToast() {
@@ -3752,6 +4039,7 @@ async function handleLocalFiles(fileList) {
   let importedPagesTotal = 0;
 
   // Snapshot once before importing batch so user can undo the entire import.
+  const prevHistoryLen = state.history.length;
   pushHistory();
 
   for (const file of files) {
@@ -3899,6 +4187,9 @@ async function handleLocalFiles(fileList) {
 
   if (importedPagesTotal > 0) {
     showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+  } else if (state.history.length > prevHistoryLen) {
+    state.history.pop();
+    renderBarAndToolbar();
   }
 }
 
@@ -4244,8 +4535,7 @@ async function shareTool() {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(PUBLIC_SHARE_URL);
-      el.shareStatus.textContent = dict.shareCopied;
-      setTimeout(() => { el.shareStatus.textContent = ''; }, 3500);
+      showShareToast(dict.shareCopied);
       return;
     }
   } catch {}
@@ -4253,11 +4543,28 @@ async function shareTool() {
 }
 
 // ---------- Wire Up Events ----------
-el.version.textContent = typeof RELEASE === 'string' ? RELEASE : 'v001';
+el.version.textContent = typeof RELEASE === 'string' ? RELEASE : 'v002';
 el.help.addEventListener('click', () => {
   if (!el.helpDialog.open) el.helpDialog.showModal();
 });
+el.helpDialog.addEventListener('close', () => {
+  if (el.shareToast) el.shareToast.classList.remove('show');
+});
 el.shareToolBtn.addEventListener('click', shareTool);
+
+if (el.fatalReloadBtn) {
+  el.fatalReloadBtn.addEventListener('click', () => { history.go(0); });
+}
+if (el.fatalResetBtn) {
+  el.fatalResetBtn.addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE_PREFS_KEY); } catch {}
+    try { localStorage.removeItem(STORAGE_LANG_KEY); } catch {}
+    history.go(0);
+  });
+}
+if (el.fatalDismissBtn) {
+  el.fatalDismissBtn.addEventListener('click', () => { el.fatalFallback.hidden = true; });
+}
 
 el.btnSelectAll.addEventListener('click', () => {
   for (const p of state.pages) p.selected = true;
@@ -4317,6 +4624,7 @@ window.addEventListener('drop', e => {
 el.togglePageNum.addEventListener('change', e => {
   state.pageNumEnabled = e.target.checked;
   el.pageNumBox.classList.toggle('hidden', !state.pageNumEnabled);
+  savePrefs();
   renderAll();
 });
 
@@ -4325,6 +4633,7 @@ document.querySelectorAll('#pageNumFormats .chip').forEach(btn => {
     document.querySelectorAll('#pageNumFormats .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.pageNumFormat = btn.dataset.fmt;
+    savePrefs();
     renderAll();
   });
 });
@@ -4334,6 +4643,7 @@ document.querySelectorAll('#pageNumPos .chip').forEach(btn => {
     document.querySelectorAll('#pageNumPos .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.pageNumPos = btn.dataset.pos;
+    savePrefs();
     renderAll();
   });
 });
@@ -4385,6 +4695,9 @@ el.btnExportAll.addEventListener('click', () => runLocalExport(false));
 el.btnExportSelected.addEventListener('click', () => runLocalExport(true));
 el.closeExportModal.addEventListener('click', () => el.exportModal.classList.remove('open'));
 el.btnCloseDone.addEventListener('click', () => el.exportModal.classList.remove('open'));
+el.exportModal.addEventListener('click', e => {
+  if (e.target === el.exportModal && !el.exportDoneArea.hidden) el.exportModal.classList.remove('open');
+});
 el.btnTriggerDownload.addEventListener('click', triggerDownload);
 
 // Preview modal
@@ -4409,10 +4722,33 @@ el.trustModal.addEventListener('click', e => { if (e.target === el.trustModal) e
 
 // Keyboard shortcuts
 window.addEventListener('keydown', e => {
-  const tag = document.activeElement?.tagName;
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+  const active = document.activeElement;
+  const tag = active?.tagName;
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(active?.isContentEditable);
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
     e.preventDefault();
     undo();
+    return;
+  }
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField &&
+      !el.helpDialog.open && !el.previewModal.classList.contains('open') &&
+      !el.exportModal.classList.contains('open') && !el.trustModal.classList.contains('open')) {
+    e.preventDefault();
+    el.helpDialog.showModal();
+    return;
+  }
+  if (el.previewModal.classList.contains('open') && !inField) {
+    if (e.key === 'ArrowLeft') {
+      const idx = state.pages.findIndex(p => p.id === state.previewPageId);
+      if (idx > 0) { e.preventDefault(); openPreview(state.pages[idx - 1].id); }
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      const idx = state.pages.findIndex(p => p.id === state.previewPageId);
+      if (idx >= 0 && idx < state.pages.length - 1) { e.preventDefault(); openPreview(state.pages[idx + 1].id); }
+      return;
+    }
   }
   if (e.key === 'Escape') {
     closePreview();

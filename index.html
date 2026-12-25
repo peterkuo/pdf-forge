@@ -6,10 +6,15 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f8fafc">
   <meta name="description" content="Local PDF Forge — zero-upload local PDF workbench. Merge, reorder, rotate, extract pages, convert images to PDF, and add page numbers or diagonal watermarks 100% offline in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Local PDF Forge">
+  <meta property="og:description" content="Local PDF Forge — zero-upload local PDF workbench. Merge, reorder, rotate, extract pages, convert images to PDF, and add page numbers or diagonal watermarks 100% offline in your browser.">
   <meta name="apple-mobile-web-app-title" content="Local PDF Forge">
   <meta name="application-name" content="Local PDF Forge">
   <title>Local PDF Forge</title>
   <!-- web:head -->
+  <meta property="og:url" content="https://peterkuo.github.io/pdf-forge/">
+  <meta property="og:image" content="https://peterkuo.github.io/pdf-forge/icons/app-512.png">
   <link rel="canonical" href="https://peterkuo.github.io/pdf-forge/">
   <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/pdf-forge/">
   <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/pdf-forge/?lang=en">
@@ -43,7 +48,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v001</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v002</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -284,6 +289,7 @@
       <button id="shareToolBtn" class="btn btn-soft-red" type="button" data-text="shareBtn">Share this tool</button>
       <span id="shareStatus" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <div id="shareToast" class="share-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <h3 data-text="guideTitle">How to use</h3>
     <p><strong data-text="guideStep1Lead"></strong> <span data-text="guideStep1"></span></p>
@@ -330,5 +336,17 @@
       <a class="more-apps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
     </footer>
   </dialog>
+
+  <aside id="fatalFallback" class="fatal-fallback" role="alert" aria-live="assertive" hidden>
+    <div class="fatal-copy">
+      <strong id="fatalTitle" data-text="fatalTitle">Something went wrong</strong>
+      <span id="fatalBody" data-text="fatalBody">Your files remain local in memory. Reload or reset saved preferences if needed.</span>
+    </div>
+    <div class="fatal-actions">
+      <button id="fatalReloadBtn" class="btn btn-primary" type="button" data-text="fatalReload">Reload</button>
+      <button id="fatalResetBtn" class="btn" type="button" data-text="fatalReset">Reset Settings</button>
+      <button id="fatalDismissBtn" class="btn" type="button" data-text="fatalDismiss">Dismiss</button>
+    </div>
+  </aside>
 </body>
 </html>

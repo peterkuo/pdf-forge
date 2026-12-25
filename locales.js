@@ -109,7 +109,7 @@ const messages = {
     "guideStep1Lead": "Import locally.",
     "guideStep1": "Drag PDFs or JPG / PNG / WebP images into the workspace, or click Import PDF / Images. Password-protected PDFs must be unlocked first.",
     "guideStep2Lead": "Organize visually.",
-    "guideStep2": "Drag cards (or tap ‹ › on touchscreens) to reorder. Use Rotate 90° and Delete freely — Undo (Ctrl/⌘ + Z) restores up to 20 steps.",
+    "guideStep2": "Drag cards (or tap ‹ › on touchscreens) to reorder. Use Rotate 90° and Delete freely — Undo (Ctrl/⌘ + Z) restores up to 20 steps. Press ? for Help, ← / → in preview, Esc to close dialogs, and Ctrl/⌘ + S for offline HTML.",
     "guideStep3Lead": "Number & watermark.",
     "guideStep3": "Toggle page numbers and diagonal watermarks in the side panel (or Page # & Watermark button on phones). Previews update live.",
     "guideStep4Lead": "Merge or extract.",
@@ -147,7 +147,12 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "fatalTitle": "Unexpected error detected",
+    "fatalBody": "Your files remain local in memory. You can dismiss to keep working, reload the page, or reset saved settings.",
+    "fatalReload": "Reload",
+    "fatalReset": "Reset Settings",
+    "fatalDismiss": "Dismiss"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -252,7 +257,7 @@ const messages = {
     "guideStep1Lead": "本機匯入。",
     "guideStep1": "直接拖曳 PDF 或 JPG / PNG / WebP 圖片進工作區，或點「匯入 PDF / 圖片」。加密 PDF 請先解鎖後再匯入。",
     "guideStep2Lead": "視覺化整理。",
-    "guideStep2": "拖曳卡片（手機可點卡片底部 ‹ ›）即可重排，隨時可旋轉 90° 或刪除，誤刪可點「復原」或按 Ctrl/⌘ + Z（最多 20 步）。",
+    "guideStep2": "拖曳卡片（手機可點卡片底部 ‹ ›）即可重排，隨時可旋轉 90° 或刪除，誤刪可點「復原」或按 Ctrl/⌘ + Z（最多 20 步）。支援 ? 開說明、預覽時 ← / → 換頁、Esc 關彈窗與 Ctrl/⌘ + S 下載離線版。",
     "guideStep3Lead": "頁碼與浮水印。",
     "guideStep3": "在右側面板（手機點「頁碼與浮水印」）開關底端頁碼與防盜斜向浮水印，所有縮圖即時預覽。",
     "guideStep4Lead": "無損合併與抽頁。",
@@ -290,7 +295,12 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "fatalTitle": "發生未預期的錯誤",
+    "fatalBody": "您的檔案仍只存在本機記憶體中。可先關閉提示繼續操作，或重新載入／重設偏好設定。",
+    "fatalReload": "重新載入",
+    "fatalReset": "重設設定",
+    "fatalDismiss": "關閉"
   },
   "zh-CN": {
     "name": "简体中文", "pastTitle": "历史版本", "pastCurrent": "当前版本",

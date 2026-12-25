@@ -170,3 +170,31 @@ test('archive index is valid and fixedHTML supports bundled vendor engines', () 
   assert.throws(() => fixedHTML(html + 'fetch(url)', version, license));
   assert.throws(() => fixedHTML(html, version, ''));
 });
+
+test('R2 baseline: OG tags, CSS design tokens, reduced-motion, defensive storage, error hatch & CI', () => {
+  const html = read('index.html');
+  assert.match(html, /property="og:type" content="website"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  assert.match(html, /id="fatalFallback"/);
+  assert.match(html, /id="shareToast"/);
+
+  const css = read('style.css');
+  for (const token of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min:']) {
+    assert.ok(css.includes(token), 'Missing CSS token ' + token);
+  }
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+
+  const app = read('app.js');
+  assert.match(app, /PREFS_SCHEMA_VERSION\s*=\s*1/);
+  assert.match(app, /addEventListener\('unhandledrejection'/);
+  assert.match(app, /TOAST_SHORT_MS\s*=\s*1800/);
+  assert.match(app, /navigator\.share/);
+  assert.match(app, /e\.key\s*===\s*'\?'/);
+
+  assert.ok(existsSync('.github/workflows/verify.yml'), 'Missing GitHub Actions verify workflow');
+  const ci = read('.github/workflows/verify.yml');
+  assert.match(ci, /node --test tools\/verify\.mjs/);
+  assert.match(ci, /node tools\/smoke\.mjs/);
+  assert.ok(existsSync('tools/smoke.mjs'), 'Missing tools/smoke.mjs');
+});
