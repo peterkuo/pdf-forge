@@ -115,12 +115,17 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  background: var(--ink);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
+}
+
+.inline-icon {
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 .brand-text {
@@ -202,18 +207,11 @@ body {
 }
 
 .trust-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--trust);
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
-  animation: pulse-green 2.4s infinite;
   flex-shrink: 0;
-}
-
-@keyframes pulse-green {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22); }
-  50% { box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.08); }
 }
 
 #language {
@@ -340,7 +338,7 @@ body {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.24);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -349,14 +347,14 @@ body {
 }
 
 .btn-import {
-  background: var(--text-main);
+  background: var(--bg-surface);
   border-color: var(--text-main);
-  color: #fff;
+  color: var(--text-main);
 }
 
 .btn-import:hover:not(:disabled) {
-  background: #1e293b;
-  border-color: #1e293b;
+  background: var(--bg-subtle);
+  border-color: var(--text-main);
 }
 
 .btn-soft-red {
@@ -758,15 +756,15 @@ body {
 }
 
 .arrow-mini {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: var(--bg-subtle);
   color: var(--text-main);
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -826,6 +824,14 @@ body {
 }
 
 /* Right Inspector */
+.inspector-backdrop {
+  display: none;
+}
+
+.inspector-sheet-head {
+  display: none;
+}
+
 .inspector {
   background: var(--bg-surface);
   border-left: 1px solid var(--border);
@@ -1170,7 +1176,7 @@ body {
 
 .bar-btn-merge {
   background: var(--primary);
-  border: 1px solid #fb7185;
+  border: 1px solid var(--primary);
   color: #fff;
   padding: 9px 16px;
   min-height: var(--tap-min);
@@ -1179,7 +1185,7 @@ body {
   font-weight: 800;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
   white-space: nowrap;
   transition: background 0.14s ease, transform 0.12s ease;
 }
@@ -1197,12 +1203,12 @@ body {
   cursor: not-allowed;
 }
 
-/* Toast */
+/* Toast (positioned above bottom bar for thumb reach) */
 .toast {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 74px);
+  bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 74px);
   left: 50%;
-  transform: translateX(-50%) translateY(-16px);
+  transform: translateX(-50%) translateY(14px);
   background: #0f172a;
   color: #fff;
   padding: 10px 16px;
@@ -1230,7 +1236,8 @@ body {
   background: var(--primary);
   color: #fff;
   border: none;
-  padding: 4px 10px;
+  padding: 6px 12px;
+  min-height: 32px;
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
@@ -1353,7 +1360,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #e11d48, #fb7185);
+  background: var(--primary);
   border-radius: 99px;
   transition: width 0.14s linear;
 }
@@ -1420,7 +1427,7 @@ body {
 
 /* Preview Lightbox */
 .preview-modal-card {
-  max-width: 520px;
+  max-width: min(92vw, 760px);
   align-items: center;
 }
 
@@ -1438,8 +1445,8 @@ body {
 
 .preview-stage {
   width: 100%;
-  max-width: 360px;
-  aspect-ratio: 1 / 1.38;
+  max-width: min(84vw, 680px);
+  height: min(68dvh, 720px);
   background: #f1f5f9;
   border-radius: 10px;
   display: grid;
@@ -1447,6 +1454,13 @@ body {
   border: 1px solid var(--border);
   overflow: hidden;
   padding: 12px;
+}
+
+.preview-stage .thumb-sheet {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1.414;
 }
 
 .preview-controls {
@@ -1472,7 +1486,9 @@ body {
 }
 
 .empty-icon {
-  font-size: 36px;
+  color: var(--text-light);
+  display: grid;
+  place-items: center;
 }
 
 .empty-title {
@@ -1729,15 +1745,46 @@ dialog footer .more-apps {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
   }
+  .inspector-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 68;
+  }
   .inspector {
     display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 78dvh;
+    overflow-y: auto;
+    z-index: 70;
     border-left: none;
-    border-bottom: 1px solid var(--border);
-    padding: 16px;
-    order: -1;
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.2);
+    padding: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
   }
   .inspector.mobile-open {
     display: flex;
+  }
+  .inspector-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .inspector-sheet-head .icon-btn {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    box-shadow: none;
+    font-size: 20px;
   }
   .mobile-inspector-toggle {
     display: inline-flex;
@@ -1800,6 +1847,9 @@ dialog footer .more-apps {
     padding: 8px;
     gap: 7px;
   }
+  .select-box {
+    min-height: var(--tap-min);
+  }
   /* Keep rotate and delete accessible without hover on touch screens */
   .card-actions {
     opacity: 1;
@@ -1808,8 +1858,9 @@ dialog footer .more-apps {
     right: 5px;
   }
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    font-size: 18px;
   }
   .card-foot {
     flex-direction: column;
@@ -1823,8 +1874,11 @@ dialog footer .more-apps {
   }
   .arrow-mini {
     width: 100%;
-    height: 38px;
-    font-size: 16px;
+    height: var(--tap-min);
+    font-size: 17px;
+  }
+  .toast {
+    bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 124px);
   }
   .floating-bar {
     flex-direction: column;
@@ -1929,7 +1983,7 @@ dialog footer .more-apps {
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v002</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v003</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -1939,7 +1993,10 @@ dialog footer .more-apps {
     <div class="topbar-right">
       <button class="trust-badge" id="trustBtn" type="button" aria-label="View zero-upload privacy architecture details">
         <span class="trust-dot" aria-hidden="true"></span>
-        <span aria-hidden="true">🛡️</span>
+        <svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
         <span class="trust-text-full" data-text="trustFull">Files never leave your device</span>
         <span class="trust-text-short" data-text="trustShort">Zero Upload</span>
       </button>
@@ -1953,13 +2010,13 @@ dialog footer .more-apps {
       <div class="workspace-toolbar">
         <div class="toolbar-group">
           <button class="btn" id="btnSelectAll" type="button" data-text="selectAll">Select All</button>
-          <button class="btn" id="btnClearSel" type="button" data-text="clearSel">Clear</button>
+          <button class="btn" id="btnClearSel" type="button" data-text="clearSel">Deselect</button>
           <button class="btn" id="btnRotateSel" type="button" disabled data-text="rotateSel">Rotate Selected</button>
+          <button class="btn btn-soft-red" id="btnDeleteSel" type="button" disabled data-text="deleteSel">Delete Selected</button>
           <button class="btn" id="btnUndo" type="button" disabled data-text="undo">Undo</button>
         </div>
         <div class="toolbar-group">
           <button class="btn mobile-inspector-toggle" id="btnMobileInspector" type="button" aria-expanded="false" aria-controls="inspector" data-text="settingsBtn">Page # &amp; Watermark</button>
-          <button class="btn btn-soft-red" id="btnAddMock" type="button" data-text="addSampleBtn">+ Demo Page</button>
           <button class="btn btn-import" id="btnUploadReal" type="button" data-text="importFileBtn">Import PDF / Images</button>
           <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple hidden>
         </div>
@@ -1975,7 +2032,12 @@ dialog footer .more-apps {
       <div class="page-grid" id="pageGrid"></div>
     </section>
 
+    <div class="inspector-backdrop" id="inspectorBackdrop" hidden></div>
     <aside class="inspector" id="inspector" aria-label="Document settings">
+      <div class="inspector-sheet-head">
+        <strong data-text="inspectorTitle">Document Settings</strong>
+        <button class="icon-btn" id="closeMobileInspector" type="button" aria-label="Close">×</button>
+      </div>
       <div class="panel-section">
         <div class="panel-title">
           <span data-text="sourcesTitle">Loaded Files (click to select)</span>
@@ -1995,12 +2057,12 @@ dialog footer .more-apps {
             <span class="toggle-sub" data-text="pageNumSub">Renumbers live as you reorder</span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="togglePageNum" checked>
+            <input type="checkbox" id="togglePageNum">
             <span class="slider"></span>
           </span>
         </label>
 
-        <div class="control-box" id="pageNumBox">
+        <div class="control-box hidden" id="pageNumBox">
           <div class="field-label" data-text="formatLabel">Number Format</div>
           <div class="chip-row" id="pageNumFormats">
             <button type="button" class="chip active" data-fmt="slash">1 / N</button>
@@ -2054,7 +2116,7 @@ dialog footer .more-apps {
     <div class="floating-bar">
       <div class="bar-status">
         <span class="bar-status-main" id="barStatusMain">6 pages · 2 selected</span>
-        <span class="bar-status-sub" id="barStatusSub">Page #: ON · Watermark: OFF</span>
+        <span class="bar-status-sub" id="barStatusSub">Page #: OFF · Watermark: OFF</span>
       </div>
       <div class="bar-actions">
         <button class="bar-btn-extract" id="btnExportSelected" type="button">Extract Selected (2)</button>
@@ -2087,8 +2149,11 @@ dialog footer .more-apps {
 
       <div id="exportDoneArea" class="export-done" hidden>
         <div class="trust-callout">
-          <span aria-hidden="true">🛡️</span>
-          <span id="exportTrustMsg" data-text="exportTrustMsg">Built completely in browser memory. Total network upload: 0 KB.</span>
+          <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span id="exportTrustMsg" data-text="exportTrustMsg">Built losslessly in browser memory (selectable text &amp; links preserved). Total upload: 0 KB.</span>
         </div>
         <div class="summary-grid">
           <div class="summary-item">
@@ -2426,7 +2491,7 @@ SOFTWARE.</pre></details>
     </div>
   </aside>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 
 </script>
 <script>
@@ -2447,11 +2512,12 @@ const messages = {
     "trustAria": "View zero-upload privacy architecture details",
     "betaBadge": "Beta",
     "selectAll": "Select All",
-    "clearSel": "Clear",
+    "clearSel": "Deselect",
     "rotateSel": "Rotate Selected",
+    "deleteSel": "Delete Selected",
     "undo": "Undo",
     "settingsBtn": "Page # & Watermark",
-    "addSampleBtn": "+ Demo Page",
+    "inspectorTitle": "Document Settings",
     "importFileBtn": "Import PDF / Images",
     "dragHintLead": "Drag cards",
     "dragHintRest": " to reorder (or use ‹ › on touch). Click a thumbnail to zoom. Everything runs 100% in browser memory.",
@@ -2490,8 +2556,10 @@ const messages = {
     "emptySub": "Drop local PDFs or images here, or reload the 6-page sample.",
     "emptyBtn": "Load Demo Files",
     "toastDeleted": "Removed page {idx}",
+    "toastDeletedMulti": "Removed {n} selected page(s)",
     "toastUndo": "Undo",
     "toastAdded": "Imported {n} page(s) locally (0 KB uploaded)",
+    "toastAddedReplacedDemo": "Imported {n} page(s) locally and cleared sample pages",
     "toastReset": "Reset to the 6-page demo",
     "toastEncrypted": "Skipped encrypted PDF: {name}. Unlock it first before importing.",
     "toastInvalid": "Could not read {name}. Please check that it is a valid PDF or image.",
@@ -2503,7 +2571,7 @@ const messages = {
     "stage1": "Preparing pages in local memory…",
     "stage2": "Merging page {i} of {n} with rotation, numbers & watermark…",
     "stage3": "Finalizing lossless PDF structure…",
-    "exportTrustMsg": "Built completely in browser memory. Total network upload: 0 KB.",
+    "exportTrustMsg": "Built losslessly in browser memory (selectable text & links preserved). Total upload: 0 KB.",
     "sumPages": "Pages",
     "sumTime": "Local Time",
     "sumSize": "File Size",
@@ -2595,11 +2663,12 @@ const messages = {
     "trustAria": "查看本機零上傳隱私架構說明",
     "betaBadge": "Beta",
     "selectAll": "全選",
-    "clearSel": "取消勾選",
+    "clearSel": "取消選取",
     "rotateSel": "旋轉所選",
+    "deleteSel": "刪除所選",
     "undo": "復原",
     "settingsBtn": "頁碼與浮水印",
-    "addSampleBtn": "+ 範例頁",
+    "inspectorTitle": "文件設定",
     "importFileBtn": "匯入 PDF / 圖片",
     "dragHintLead": "拖曳卡片",
     "dragHintRest": "即可重排（手機可用 ‹ › 鍵調序），點擊縮圖放大預覽；100% 於瀏覽器記憶體即時完成。",
@@ -2638,8 +2707,10 @@ const messages = {
     "emptySub": "拖曳本機 PDF 或圖片進來，或點下方按鈕恢復 6 頁範例。",
     "emptyBtn": "載入範例文件",
     "toastDeleted": "已刪除第 {idx} 頁",
+    "toastDeletedMulti": "已刪除所選的 {n} 頁",
     "toastUndo": "復原",
     "toastAdded": "已於本機匯入 {n} 頁（0 KB 上傳）",
+    "toastAddedReplacedDemo": "已匯入 {n} 頁並自動清除範例頁（0 KB 上傳）",
     "toastReset": "已重置為 6 頁範例",
     "toastEncrypted": "已略過加密 PDF：{name}。請先解除密碼後再匯入。",
     "toastInvalid": "無法讀取 {name}，請確認是否為有效的 PDF 或圖片檔。",
@@ -2651,7 +2722,7 @@ const messages = {
     "stage1": "正在準備本機記憶體頁框…",
     "stage2": "正在合成第 {i} / {n} 頁（旋轉、頁碼與浮水印）…",
     "stage3": "正在封裝無損 PDF 結構…",
-    "exportTrustMsg": "已於瀏覽器本機記憶體完成 PDF 合成，全程網路上傳量 0 KB。",
+    "exportTrustMsg": "已於瀏覽器本機記憶體無損合成（完整保留原文字選取與連結），全程網路上傳量 0 KB。",
     "sumPages": "匯出頁數",
     "sumTime": "本機耗時",
     "sumSize": "檔案大小",
@@ -3062,7 +3133,7 @@ function loadPrefs() {
     return {
       schemaVersion: PREFS_SCHEMA_VERSION,
       lang: parsed.lang === 'auto' ? 'auto' : (matchLanguage(parsed.lang) || null),
-      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : true,
+      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : false,
       pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(parsed.pageNumFormat) ? parsed.pageNumFormat : 'slash',
       pageNumPos: VALID_PAGE_NUM_POS.includes(parsed.pageNumPos) ? parsed.pageNumPos : 'center'
     };
@@ -3278,7 +3349,7 @@ const state = {
   previewPageId: null,
   lastExportBlobUrl: null,
   lastExportFilename: '',
-  pageNumEnabled: true,
+  pageNumEnabled: false,
   pageNumFormat: 'slash',
   pageNumPos: 'center',
   watermarkEnabled: false,
@@ -3306,13 +3377,15 @@ const el = {
   sourceCountBadge: document.getElementById('sourceCountBadge'),
   workspace: document.getElementById('workspace'),
   inspector: document.getElementById('inspector'),
+  inspectorBackdrop: document.getElementById('inspectorBackdrop'),
+  closeMobileInspector: document.getElementById('closeMobileInspector'),
   statusBanner: document.getElementById('statusBanner'),
   btnSelectAll: document.getElementById('btnSelectAll'),
   btnClearSel: document.getElementById('btnClearSel'),
   btnRotateSel: document.getElementById('btnRotateSel'),
+  btnDeleteSel: document.getElementById('btnDeleteSel'),
   btnUndo: document.getElementById('btnUndo'),
   btnMobileInspector: document.getElementById('btnMobileInspector'),
-  btnAddMock: document.getElementById('btnAddMock'),
   btnUploadReal: document.getElementById('btnUploadReal'),
   btnResetDemo: document.getElementById('btnResetDemo'),
   fileInput: document.getElementById('fileInput'),
@@ -3663,7 +3736,12 @@ function renderGrid() {
     empty.className = 'empty-state';
     const icon = document.createElement('div');
     icon.className = 'empty-icon';
-    icon.textContent = '📄';
+    icon.setAttribute('aria-hidden', 'true');
+    const docSvg = svgParser.parseFromString(
+      '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>',
+      'image/svg+xml'
+    );
+    icon.appendChild(document.importNode(docSvg.documentElement, true));
     const title = document.createElement('div');
     title.className = 'empty-title';
     title.textContent = dict.emptyTitle;
@@ -3908,6 +3986,7 @@ function renderBarAndToolbar() {
 
   el.btnUndo.disabled = state.history.length === 0;
   el.btnRotateSel.disabled = selCount === 0;
+  el.btnDeleteSel.disabled = selCount === 0;
   el.btnClearSel.disabled = selCount === 0;
 
   el.barStatusMain.textContent = fmt(dict.barSummary, { total, sel: selCount });
@@ -3952,30 +4031,23 @@ function deletePage(id) {
   showToast(fmt(t().toastDeleted, { idx: idx + 1 }), true);
 }
 
+function deleteSelectedPages() {
+  const selCount = state.pages.filter(p => p.selected).length;
+  if (!selCount) return;
+  pushHistory();
+  const previewRemoved = state.previewPageId && state.pages.some(p => p.id === state.previewPageId && p.selected);
+  state.pages = state.pages.filter(p => !p.selected);
+  if (previewRemoved) closePreview();
+  renderAll();
+  showToast(fmt(t().toastDeletedMulti, { n: selCount }), true);
+}
+
 function movePage(fromIdx, toIdx) {
   if (toIdx < 0 || toIdx >= state.pages.length || fromIdx === toIdx) return;
   pushHistory();
   const [moved] = state.pages.splice(fromIdx, 1);
   state.pages.splice(toIdx, 0, moved);
   renderAll();
-}
-
-function addMockScanPage() {
-  pushHistory();
-  const uid = ++state.nextUid;
-  state.pages.push({
-    id: 'demo_' + uid,
-    isDemo: true,
-    sourceId: 'docScan',
-    color: '#D97706',
-    origPage: state.pages.filter(p => p.sourceId === 'docScan').length + 1,
-    origRotation: 0,
-    rotation: 0,
-    selected: false,
-    svgType: 'scan'
-  });
-  renderAll();
-  showToast(fmt(t().toastAdded, { n: 1 }), false);
 }
 
 function resetDemo() {
@@ -4037,10 +4109,23 @@ async function handleLocalFiles(fileList) {
   if (!files.length) return;
   const dict = t();
   let importedPagesTotal = 0;
+  const wasDemoOnly = state.pages.length > 0 && !hasImportedFiles();
+  let clearedDemo = false;
 
-  // Snapshot once before importing batch so user can undo the entire import.
+  // Snapshot once before importing batch so user can undo the entire import (and restore demo if desired).
   const prevHistoryLen = state.history.length;
   pushHistory();
+
+  function retireDemoPagesIfNeeded(firstRealFilename) {
+    if (!state.outputNameTouched && !hasImportedFiles()) {
+      const base = firstRealFilename.replace(/\.(pdf|jpe?g|png|webp|gif|bmp)$/i, '');
+      el.outputNameInput.value = base + '_merged.pdf';
+    }
+    if (wasDemoOnly && !clearedDemo) {
+      state.pages = [];
+      clearedDemo = true;
+    }
+  }
 
   for (const file of files) {
     const color = SOURCE_PALETTE[state.colorCursor++ % SOURCE_PALETTE.length];
@@ -4082,11 +4167,8 @@ async function handleLocalFiles(fileList) {
         };
         sourceStore.set(sourceId, srcEntry);
 
-        // If user starts from demo and imports a real PDF, name output after it cleanly.
-        if (!state.outputNameTouched && !hasImportedFiles()) {
-          const base = file.name.replace(/\.pdf$/i, '');
-          el.outputNameInput.value = base + '_merged.pdf';
-        }
+        // If workspace only holds demo pages, retire them automatically on first real import.
+        retireDemoPagesIfNeeded(file.name);
 
         const newPages = [];
         for (let idx = 0; idx < pageCount; idx++) {
@@ -4160,6 +4242,8 @@ async function handleLocalFiles(fileList) {
             height
           });
 
+          retireDemoPagesIfNeeded(file.name);
+
           state.pages.push({
             id: 'p_' + (++state.nextUid),
             isDemo: false,
@@ -4186,7 +4270,11 @@ async function handleLocalFiles(fileList) {
   }
 
   if (importedPagesTotal > 0) {
-    showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+    if (clearedDemo) {
+      showToast(fmt(dict.toastAddedReplacedDemo, { n: importedPagesTotal }), true);
+    } else {
+      showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+    }
   } else if (state.history.length > prevHistoryLen) {
     state.history.pop();
     renderBarAndToolbar();
@@ -4503,6 +4591,7 @@ async function runLocalExport(onlySelected) {
 
     el.exportProgressArea.hidden = true;
     el.exportDoneArea.hidden = false;
+    triggerDownload();
   } catch (err) {
     el.exportModal.classList.remove('open');
     showBanner(fmt(dict.toastExportFail, { msg: err?.message || 'Error' }), true);
@@ -4581,9 +4670,9 @@ el.btnRotateSel.addEventListener('click', () => {
   for (const p of sel) p.rotation = (p.rotation + 90) % 360;
   renderAll();
 });
+el.btnDeleteSel.addEventListener('click', deleteSelectedPages);
 el.btnUndo.addEventListener('click', undo);
 el.toastUndoBtn.addEventListener('click', undo);
-el.btnAddMock.addEventListener('click', addMockScanPage);
 el.btnResetDemo.addEventListener('click', resetDemo);
 el.btnUploadReal.addEventListener('click', () => el.fileInput.click());
 el.miniDropzone.addEventListener('click', () => el.fileInput.click());
@@ -4685,10 +4774,21 @@ el.outputNameInput.addEventListener('input', () => {
   state.outputNameTouched = true;
 });
 
-el.btnMobileInspector.addEventListener('click', () => {
-  const open = el.inspector.classList.toggle('mobile-open');
+function setMobileInspectorOpen(open) {
+  el.inspector.classList.toggle('mobile-open', open);
+  if (el.inspectorBackdrop) el.inspectorBackdrop.hidden = !open;
   el.btnMobileInspector.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+el.btnMobileInspector.addEventListener('click', () => {
+  setMobileInspectorOpen(!el.inspector.classList.contains('mobile-open'));
 });
+if (el.closeMobileInspector) {
+  el.closeMobileInspector.addEventListener('click', () => setMobileInspectorOpen(false));
+}
+if (el.inspectorBackdrop) {
+  el.inspectorBackdrop.addEventListener('click', () => setMobileInspectorOpen(false));
+}
 
 // Export buttons & modals
 el.btnExportAll.addEventListener('click', () => runLocalExport(false));
@@ -4726,14 +4826,28 @@ window.addEventListener('keydown', e => {
   const tag = active?.tagName;
   const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(active?.isContentEditable);
 
+  const modalOpen = el.helpDialog.open || el.previewModal.classList.contains('open') ||
+    el.exportModal.classList.contains('open') || el.trustModal.classList.contains('open');
+
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
     e.preventDefault();
     undo();
     return;
   }
-  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField &&
-      !el.helpDialog.open && !el.previewModal.classList.contains('open') &&
-      !el.exportModal.classList.contains('open') && !el.trustModal.classList.contains('open')) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !inField && !modalOpen && state.pages.length > 0) {
+    e.preventDefault();
+    for (const p of state.pages) p.selected = true;
+    renderAll();
+    return;
+  }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !modalOpen) {
+    if (state.pages.some(p => p.selected)) {
+      e.preventDefault();
+      deleteSelectedPages();
+    }
+    return;
+  }
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !modalOpen) {
     e.preventDefault();
     el.helpDialog.showModal();
     return;
@@ -4754,6 +4868,7 @@ window.addEventListener('keydown', e => {
     closePreview();
     el.exportModal.classList.remove('open');
     el.trustModal.classList.remove('open');
+    setMobileInspectorOpen(false);
   }
 });
 

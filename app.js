@@ -28,7 +28,7 @@ function loadPrefs() {
     return {
       schemaVersion: PREFS_SCHEMA_VERSION,
       lang: parsed.lang === 'auto' ? 'auto' : (matchLanguage(parsed.lang) || null),
-      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : true,
+      pageNumEnabled: typeof parsed.pageNumEnabled === 'boolean' ? parsed.pageNumEnabled : false,
       pageNumFormat: VALID_PAGE_NUM_FORMATS.includes(parsed.pageNumFormat) ? parsed.pageNumFormat : 'slash',
       pageNumPos: VALID_PAGE_NUM_POS.includes(parsed.pageNumPos) ? parsed.pageNumPos : 'center'
     };
@@ -244,7 +244,7 @@ const state = {
   previewPageId: null,
   lastExportBlobUrl: null,
   lastExportFilename: '',
-  pageNumEnabled: true,
+  pageNumEnabled: false,
   pageNumFormat: 'slash',
   pageNumPos: 'center',
   watermarkEnabled: false,
@@ -272,13 +272,15 @@ const el = {
   sourceCountBadge: document.getElementById('sourceCountBadge'),
   workspace: document.getElementById('workspace'),
   inspector: document.getElementById('inspector'),
+  inspectorBackdrop: document.getElementById('inspectorBackdrop'),
+  closeMobileInspector: document.getElementById('closeMobileInspector'),
   statusBanner: document.getElementById('statusBanner'),
   btnSelectAll: document.getElementById('btnSelectAll'),
   btnClearSel: document.getElementById('btnClearSel'),
   btnRotateSel: document.getElementById('btnRotateSel'),
+  btnDeleteSel: document.getElementById('btnDeleteSel'),
   btnUndo: document.getElementById('btnUndo'),
   btnMobileInspector: document.getElementById('btnMobileInspector'),
-  btnAddMock: document.getElementById('btnAddMock'),
   btnUploadReal: document.getElementById('btnUploadReal'),
   btnResetDemo: document.getElementById('btnResetDemo'),
   fileInput: document.getElementById('fileInput'),
@@ -629,7 +631,12 @@ function renderGrid() {
     empty.className = 'empty-state';
     const icon = document.createElement('div');
     icon.className = 'empty-icon';
-    icon.textContent = '📄';
+    icon.setAttribute('aria-hidden', 'true');
+    const docSvg = svgParser.parseFromString(
+      '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>',
+      'image/svg+xml'
+    );
+    icon.appendChild(document.importNode(docSvg.documentElement, true));
     const title = document.createElement('div');
     title.className = 'empty-title';
     title.textContent = dict.emptyTitle;
@@ -874,6 +881,7 @@ function renderBarAndToolbar() {
 
   el.btnUndo.disabled = state.history.length === 0;
   el.btnRotateSel.disabled = selCount === 0;
+  el.btnDeleteSel.disabled = selCount === 0;
   el.btnClearSel.disabled = selCount === 0;
 
   el.barStatusMain.textContent = fmt(dict.barSummary, { total, sel: selCount });
@@ -918,30 +926,23 @@ function deletePage(id) {
   showToast(fmt(t().toastDeleted, { idx: idx + 1 }), true);
 }
 
+function deleteSelectedPages() {
+  const selCount = state.pages.filter(p => p.selected).length;
+  if (!selCount) return;
+  pushHistory();
+  const previewRemoved = state.previewPageId && state.pages.some(p => p.id === state.previewPageId && p.selected);
+  state.pages = state.pages.filter(p => !p.selected);
+  if (previewRemoved) closePreview();
+  renderAll();
+  showToast(fmt(t().toastDeletedMulti, { n: selCount }), true);
+}
+
 function movePage(fromIdx, toIdx) {
   if (toIdx < 0 || toIdx >= state.pages.length || fromIdx === toIdx) return;
   pushHistory();
   const [moved] = state.pages.splice(fromIdx, 1);
   state.pages.splice(toIdx, 0, moved);
   renderAll();
-}
-
-function addMockScanPage() {
-  pushHistory();
-  const uid = ++state.nextUid;
-  state.pages.push({
-    id: 'demo_' + uid,
-    isDemo: true,
-    sourceId: 'docScan',
-    color: '#D97706',
-    origPage: state.pages.filter(p => p.sourceId === 'docScan').length + 1,
-    origRotation: 0,
-    rotation: 0,
-    selected: false,
-    svgType: 'scan'
-  });
-  renderAll();
-  showToast(fmt(t().toastAdded, { n: 1 }), false);
 }
 
 function resetDemo() {
@@ -1003,10 +1004,23 @@ async function handleLocalFiles(fileList) {
   if (!files.length) return;
   const dict = t();
   let importedPagesTotal = 0;
+  const wasDemoOnly = state.pages.length > 0 && !hasImportedFiles();
+  let clearedDemo = false;
 
-  // Snapshot once before importing batch so user can undo the entire import.
+  // Snapshot once before importing batch so user can undo the entire import (and restore demo if desired).
   const prevHistoryLen = state.history.length;
   pushHistory();
+
+  function retireDemoPagesIfNeeded(firstRealFilename) {
+    if (!state.outputNameTouched && !hasImportedFiles()) {
+      const base = firstRealFilename.replace(/\.(pdf|jpe?g|png|webp|gif|bmp)$/i, '');
+      el.outputNameInput.value = base + '_merged.pdf';
+    }
+    if (wasDemoOnly && !clearedDemo) {
+      state.pages = [];
+      clearedDemo = true;
+    }
+  }
 
   for (const file of files) {
     const color = SOURCE_PALETTE[state.colorCursor++ % SOURCE_PALETTE.length];
@@ -1048,11 +1062,8 @@ async function handleLocalFiles(fileList) {
         };
         sourceStore.set(sourceId, srcEntry);
 
-        // If user starts from demo and imports a real PDF, name output after it cleanly.
-        if (!state.outputNameTouched && !hasImportedFiles()) {
-          const base = file.name.replace(/\.pdf$/i, '');
-          el.outputNameInput.value = base + '_merged.pdf';
-        }
+        // If workspace only holds demo pages, retire them automatically on first real import.
+        retireDemoPagesIfNeeded(file.name);
 
         const newPages = [];
         for (let idx = 0; idx < pageCount; idx++) {
@@ -1126,6 +1137,8 @@ async function handleLocalFiles(fileList) {
             height
           });
 
+          retireDemoPagesIfNeeded(file.name);
+
           state.pages.push({
             id: 'p_' + (++state.nextUid),
             isDemo: false,
@@ -1152,7 +1165,11 @@ async function handleLocalFiles(fileList) {
   }
 
   if (importedPagesTotal > 0) {
-    showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+    if (clearedDemo) {
+      showToast(fmt(dict.toastAddedReplacedDemo, { n: importedPagesTotal }), true);
+    } else {
+      showToast(fmt(dict.toastAdded, { n: importedPagesTotal }), false);
+    }
   } else if (state.history.length > prevHistoryLen) {
     state.history.pop();
     renderBarAndToolbar();
@@ -1469,6 +1486,7 @@ async function runLocalExport(onlySelected) {
 
     el.exportProgressArea.hidden = true;
     el.exportDoneArea.hidden = false;
+    triggerDownload();
   } catch (err) {
     el.exportModal.classList.remove('open');
     showBanner(fmt(dict.toastExportFail, { msg: err?.message || 'Error' }), true);
@@ -1547,9 +1565,9 @@ el.btnRotateSel.addEventListener('click', () => {
   for (const p of sel) p.rotation = (p.rotation + 90) % 360;
   renderAll();
 });
+el.btnDeleteSel.addEventListener('click', deleteSelectedPages);
 el.btnUndo.addEventListener('click', undo);
 el.toastUndoBtn.addEventListener('click', undo);
-el.btnAddMock.addEventListener('click', addMockScanPage);
 el.btnResetDemo.addEventListener('click', resetDemo);
 el.btnUploadReal.addEventListener('click', () => el.fileInput.click());
 el.miniDropzone.addEventListener('click', () => el.fileInput.click());
@@ -1651,10 +1669,21 @@ el.outputNameInput.addEventListener('input', () => {
   state.outputNameTouched = true;
 });
 
-el.btnMobileInspector.addEventListener('click', () => {
-  const open = el.inspector.classList.toggle('mobile-open');
+function setMobileInspectorOpen(open) {
+  el.inspector.classList.toggle('mobile-open', open);
+  if (el.inspectorBackdrop) el.inspectorBackdrop.hidden = !open;
   el.btnMobileInspector.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+el.btnMobileInspector.addEventListener('click', () => {
+  setMobileInspectorOpen(!el.inspector.classList.contains('mobile-open'));
 });
+if (el.closeMobileInspector) {
+  el.closeMobileInspector.addEventListener('click', () => setMobileInspectorOpen(false));
+}
+if (el.inspectorBackdrop) {
+  el.inspectorBackdrop.addEventListener('click', () => setMobileInspectorOpen(false));
+}
 
 // Export buttons & modals
 el.btnExportAll.addEventListener('click', () => runLocalExport(false));
@@ -1692,14 +1721,28 @@ window.addEventListener('keydown', e => {
   const tag = active?.tagName;
   const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(active?.isContentEditable);
 
+  const modalOpen = el.helpDialog.open || el.previewModal.classList.contains('open') ||
+    el.exportModal.classList.contains('open') || el.trustModal.classList.contains('open');
+
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
     e.preventDefault();
     undo();
     return;
   }
-  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField &&
-      !el.helpDialog.open && !el.previewModal.classList.contains('open') &&
-      !el.exportModal.classList.contains('open') && !el.trustModal.classList.contains('open')) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !inField && !modalOpen && state.pages.length > 0) {
+    e.preventDefault();
+    for (const p of state.pages) p.selected = true;
+    renderAll();
+    return;
+  }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !modalOpen) {
+    if (state.pages.some(p => p.selected)) {
+      e.preventDefault();
+      deleteSelectedPages();
+    }
+    return;
+  }
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !modalOpen) {
     e.preventDefault();
     el.helpDialog.showModal();
     return;
@@ -1720,6 +1763,7 @@ window.addEventListener('keydown', e => {
     closePreview();
     el.exportModal.classList.remove('open');
     el.trustModal.classList.remove('open');
+    setMobileInspectorOpen(false);
   }
 });
 

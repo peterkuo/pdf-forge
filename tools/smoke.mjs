@@ -90,14 +90,16 @@ async function runBrowserSmoke() {
 
       if (vp.name === 'desktop') {
         await page.selectOption('#language', 'zh-TW');
+        await page.click('label[for="togglePageNum"]');
         await page.click('#pageNumFormats .chip[data-fmt="dash"]');
         await page.reload({ waitUntil: 'networkidle' });
         const restored = await page.evaluate(() => ({
           lang: document.documentElement.lang,
+          pn: document.getElementById('togglePageNum')?.checked,
           fmt: document.querySelector('#pageNumFormats .chip.active')?.dataset.fmt,
           raw: localStorage.getItem('pdf-forge.prefs')
         }));
-        if (restored.lang !== 'zh-TW' || restored.fmt !== 'dash' || !restored.raw?.includes('"schemaVersion":1')) {
+        if (restored.lang !== 'zh-TW' || !restored.pn || restored.fmt !== 'dash' || !restored.raw?.includes('"schemaVersion":1')) {
           failures.push(`[desktop] prefs reload restore failed: ${JSON.stringify(restored)}`);
         }
         await page.keyboard.press('?');

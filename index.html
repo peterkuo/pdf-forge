@@ -48,7 +48,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v002</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v003</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -58,7 +58,10 @@
     <div class="topbar-right">
       <button class="trust-badge" id="trustBtn" type="button" aria-label="View zero-upload privacy architecture details">
         <span class="trust-dot" aria-hidden="true"></span>
-        <span aria-hidden="true">🛡️</span>
+        <svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
         <span class="trust-text-full" data-text="trustFull">Files never leave your device</span>
         <span class="trust-text-short" data-text="trustShort">Zero Upload</span>
       </button>
@@ -72,13 +75,13 @@
       <div class="workspace-toolbar">
         <div class="toolbar-group">
           <button class="btn" id="btnSelectAll" type="button" data-text="selectAll">Select All</button>
-          <button class="btn" id="btnClearSel" type="button" data-text="clearSel">Clear</button>
+          <button class="btn" id="btnClearSel" type="button" data-text="clearSel">Deselect</button>
           <button class="btn" id="btnRotateSel" type="button" disabled data-text="rotateSel">Rotate Selected</button>
+          <button class="btn btn-soft-red" id="btnDeleteSel" type="button" disabled data-text="deleteSel">Delete Selected</button>
           <button class="btn" id="btnUndo" type="button" disabled data-text="undo">Undo</button>
         </div>
         <div class="toolbar-group">
           <button class="btn mobile-inspector-toggle" id="btnMobileInspector" type="button" aria-expanded="false" aria-controls="inspector" data-text="settingsBtn">Page # &amp; Watermark</button>
-          <button class="btn btn-soft-red" id="btnAddMock" type="button" data-text="addSampleBtn">+ Demo Page</button>
           <button class="btn btn-import" id="btnUploadReal" type="button" data-text="importFileBtn">Import PDF / Images</button>
           <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple hidden>
         </div>
@@ -94,7 +97,12 @@
       <div class="page-grid" id="pageGrid"></div>
     </section>
 
+    <div class="inspector-backdrop" id="inspectorBackdrop" hidden></div>
     <aside class="inspector" id="inspector" aria-label="Document settings">
+      <div class="inspector-sheet-head">
+        <strong data-text="inspectorTitle">Document Settings</strong>
+        <button class="icon-btn" id="closeMobileInspector" type="button" aria-label="Close">×</button>
+      </div>
       <div class="panel-section">
         <div class="panel-title">
           <span data-text="sourcesTitle">Loaded Files (click to select)</span>
@@ -114,12 +122,12 @@
             <span class="toggle-sub" data-text="pageNumSub">Renumbers live as you reorder</span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="togglePageNum" checked>
+            <input type="checkbox" id="togglePageNum">
             <span class="slider"></span>
           </span>
         </label>
 
-        <div class="control-box" id="pageNumBox">
+        <div class="control-box hidden" id="pageNumBox">
           <div class="field-label" data-text="formatLabel">Number Format</div>
           <div class="chip-row" id="pageNumFormats">
             <button type="button" class="chip active" data-fmt="slash">1 / N</button>
@@ -173,7 +181,7 @@
     <div class="floating-bar">
       <div class="bar-status">
         <span class="bar-status-main" id="barStatusMain">6 pages · 2 selected</span>
-        <span class="bar-status-sub" id="barStatusSub">Page #: ON · Watermark: OFF</span>
+        <span class="bar-status-sub" id="barStatusSub">Page #: OFF · Watermark: OFF</span>
       </div>
       <div class="bar-actions">
         <button class="bar-btn-extract" id="btnExportSelected" type="button">Extract Selected (2)</button>
@@ -206,8 +214,11 @@
 
       <div id="exportDoneArea" class="export-done" hidden>
         <div class="trust-callout">
-          <span aria-hidden="true">🛡️</span>
-          <span id="exportTrustMsg" data-text="exportTrustMsg">Built completely in browser memory. Total network upload: 0 KB.</span>
+          <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span id="exportTrustMsg" data-text="exportTrustMsg">Built losslessly in browser memory (selectable text &amp; links preserved). Total upload: 0 KB.</span>
         </div>
         <div class="summary-grid">
           <div class="summary-item">

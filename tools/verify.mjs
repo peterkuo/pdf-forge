@@ -198,3 +198,22 @@ test('R2 baseline: OG tags, CSS design tokens, reduced-motion, defensive storage
   assert.match(ci, /node tools\/smoke\.mjs/);
   assert.ok(existsSync('tools/smoke.mjs'), 'Missing tools/smoke.mjs');
 });
+
+test('v003 review fixes: retire demo on import, delete selected, pageNum off by default, lightbox & clean UI', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /id="btnAddMock"/);
+  assert.match(html, /id="btnDeleteSel"/);
+  assert.match(html, /<input type="checkbox" id="togglePageNum">/);
+  assert.match(html, /class="control-box hidden" id="pageNumBox"/);
+  assert.doesNotMatch(html, /🛡️/);
+
+  const css = read('style.css');
+  assert.doesNotMatch(css, /pulse-green/);
+  assert.doesNotMatch(css, /\.preview-stage\s*\{[^}]*max-width:\s*360px/);
+
+  const app = read('app.js');
+  assert.match(app, /retireDemoPagesIfNeeded/);
+  assert.match(app, /function deleteSelectedPages/);
+  assert.match(app, /el\.exportDoneArea\.hidden = false;\s*triggerDownload\(\);/);
+  assert.doesNotMatch(app, /'📄'/);
+});

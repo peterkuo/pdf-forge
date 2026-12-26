@@ -2,7 +2,7 @@
 
 [Open Local PDF Forge](https://peterkuo.github.io/pdf-forge/) · [App Directory](https://peterkuo.github.io/webApps/)
 
-**Local PDF Forge** (`v002 · Beta`) is a free, ad-free, zero-upload local PDF workbench that runs 100% inside your browser memory. Ideal for sensitive documents such as contracts, payslips, ID scans, and business quotes.
+**Local PDF Forge** (`v003 · Beta`) is a free, ad-free, zero-upload local PDF workbench that runs 100% inside your browser memory. Ideal for sensitive documents such as contracts, payslips, ID scans, and business quotes.
 
 ## Features
 
@@ -33,7 +33,7 @@ Works on iPhone, iPad, Android phones and tablets, and desktop browsers.
 
 ## Languages & Limitations
 
-- **Beta v002 UI**: Full interface in **English** and **Traditional Chinese (`zh-TW`)**. Other browser languages fall back cleanly to English.
+- **Beta v003 UI**: Full interface in **English** and **Traditional Chinese (`zh-TW`)**. Other browser languages fall back cleanly to English.
 - **Password-protected PDFs**: Encrypted PDFs are safely detected and skipped; unlock them first before importing.
 - **Large files / RAM**: Thumbnails are capped at `360px` wide to protect mobile memory. For PDFs larger than 80 pages or 50 MB on phones, process in smaller batches.
 

@@ -3,11 +3,11 @@
 ## 目標與使用情境
 - 產品：**Local PDF Forge（本機 PDF 工作台）** — 專為合約、薪資單、證件、報價單等敏感文件打造的純前端零上傳 PDF 整理工具。
 - 目標裝置：全裝置工具（行動裝置優先，同時完整支援桌面滑鼠拖曳、鍵盤快捷鍵 `Ctrl/⌘+Z`、`Ctrl/⌘+S`、`?`、`Esc` 與預覽 `←`/`→`）。
-- 發布版本：`v002 · Beta`（依 `webapp-kit` `d6540e5` 完成 R2 規範升級、UI 打磨、舊版封存與 CI 補齊，維持 `Beta` 標記不擅自轉正）。
+- 發布版本：`v003 · Beta`（依 `docs/REVIEW.md` 完成 Top 3 高槓桿修繕與關鍵體驗修復，維持 `Beta` 標記）。
 
 ## 使用者已確認的偏好、專案例外及原因
 - 使用者授權本輪全權依 Web App 與 UI 專業升級最新 `webapp-kit` 規範（`d6540e5`）、打磨 UI/互動、封存舊版 `v001`、補齊 GitHub Actions CI、提交並推送 `origin main`（發布 GitHub Pages），且維持 `Beta` 標記、`webApps` 公開清單由協調者統一批次同步（本輪不動 `webApps`）。
-- **Beta 標記**：`version.js` 為 `const RELEASE = 'v002';`，頁首低調顯示 `v002 · Beta by TaiOne`。
+- **Beta 標記**：`version.js` 為 `const RELEASE = 'v003';`，頁首低調顯示 `v003 · Beta by TaiOne`。
 - **Beta 語言範圍**：介面優先完整實作 `en` 與 `zh-TW`（其餘語言回退英文）；`tools/directory-names.json` 完整填入 18 語名稱。
 - **R053 分享歸類**：純個人隱私工具，分享按鈕置於「？」說明頁頂端，僅分享公開首頁網址（絕不帶檔案或參數），複製降級顯示不擠動版面且 1.8 秒自動淡出之 Toast。
 - **已捨棄功能（80/20 取捨）**：不提供假壓縮、PDF 轉 Word、OCR 與雲端同步，守住 100% 本機零上傳與零失真。
@@ -26,6 +26,18 @@
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生 `offline.html`（內嵌 CSS、JS、`pdf-lib`、`pdf.min.js`、`pdf.worker.min.js` 及 MIT / Apache-2.0 全文授權），無外部網路依賴，支援 `file://` 直接運作（透過 in-process `window.pdfjsWorker`）。
 - 授權紀錄詳見 `docs/RIGHTS.md`。
+
+## 本次更新（`v003`，2026-12-26，依 `docs/REVIEW.md` Top 3 修繕）
+- **匯入真實檔案自動退場示範頁與無侵入預設**：
+  - `app.js` `handleLocalFiles()`：工作區僅含示範頁時，首次成功匯入真實 PDF 或圖片即自動清空 6 頁 Demo（仍保留一次 Undo 退回機會），並自動以真實檔名命名輸出檔；移除工具列紅底 `#btnAddMock`（`+ Demo Page`）按鈕，保留空狀態與 `#btnResetDemo` 試用入口。
+  - `#togglePageNum`（自動頁碼）預設改為關閉（OFF）且收合 `#pageNumBox`（`state.pageNumEnabled = false`），避免單純合併時默默在原文件疊加頁碼；同步更新 `tools/smoke.mjs`。
+- **高頻編輯與下載流打通**：
+  - `.workspace-toolbar` 新增 `#btnDeleteSel`（刪除所選，支援批次刪除與 Undo，並新增 `Delete`/`Backspace` 刪除所選與 `Ctrl/⌘+A` 全選快捷鍵）；將 `#btnClearSel` 正名為「取消選取 / Deselect」。
+  - `runLocalExport()` 合成完成後直接自動呼叫 `triggerDownload()` 開始下載（摘要保留「再次下載」鈕並強調無損保留原文字選取與連結）。
+  - 預覽燈箱 `.preview-stage` 移除 `360px` 上限，放寬至 `min(84vw, 680px)` × `min(68dvh, 720px)` 搭配 900px 算圖審稿；`#toast` 移至底部浮動條上方貼近手機拇指熱區。
+- **無印靜謐視覺與行動觸控收尾**：
+  - 將 `🛡️` 與空狀態 `📄` 替換為單色線條 SVG；移除 `.trust-dot` 脈動動畫、`.brand-icon` 與 `.progress-fill` 漸層及過重紅光陰影；全頁僅保留 `.bar-btn-merge` 為主強調色。
+  - 手機版 `.select-box`、`.card-actions .icon-btn` 與 `.arrow-mini` 全面補齊至 `44px` 觸控目標；平板與手機版設定面板改為不擠走首屏縮圖的底部抽屜（含遮罩與關閉鍵）。
 
 ## 本次更新的通用偏好與範本同步狀態
 - 2026-12-25 依據 `webapp-kit` `d6540e5`（`2026-12-25 09:52`）完成 R2 升級：
@@ -61,7 +73,11 @@
 - `sitemap.xml` 已建置（en / zh-TW）；Search Console 未於本次更動。
 
 ## 已測項目與結果、實機待測項目
-- **自動化單元測試（`node --test tools/verify.mjs`）**：**11/11 PASS**（2026-12-25），含新增 R2 baseline（OG、CSS tokens、reduced-motion、`schemaVersion`、`unhandledrejection`、1.8s toast、`?` 快捷鍵與 CI workflow）。
+- **自動化單元測試（`node --test tools/verify.mjs`）**：**12/12 PASS**（2026-12-26，`v003`），含新增 `v003` 修繕回歸測試與 `offline.html` 一致性驗證。
+- **共用庫靜態與煙霧驗證**：
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs pdf-forge`：**PASS（0 errors, 1 warn）**。
+  - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs pdf-forge`：**PASS（5/5 gates）**。
+- **語法檢查**：`node --check app.js`、`locales.js`、`tools/smoke.mjs` 全部通過。
 - **無頭瀏覽器端對端煙霧測試（系統 Edge Headless CDP，暫存腳本測完已刪）**：**15/15 PASS**（2026-12-25）：
   - 桌面 `1280×800`：0 水平溢位、`v002 · Beta by TaiOne`、OG meta、主要按鍵（`#help`、`#language`、`#trustBtn`、`#btnExportAll`、`#btnExportSelected`、`#btnUploadReal`、`#shareToolBtn`、`#offline`、`#close`）全部 ≥ 44px。
   - 核心編輯：全選 6 頁 → 批次旋轉 → 刪除剩 5 頁 → 復原回 6 頁。
