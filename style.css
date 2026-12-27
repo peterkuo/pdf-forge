@@ -45,6 +45,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   max-width: 100%;
   overflow-x: hidden;
@@ -1581,6 +1585,26 @@ dialog::backdrop {
 .share-toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+.share-fallback-url {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  margin-top: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.share-fallback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 dialog h3 {

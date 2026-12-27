@@ -3,11 +3,11 @@
 ## 目標與使用情境
 - 產品：**Local PDF Forge（本機 PDF 工作台）** — 專為合約、薪資單、證件、報價單等敏感文件打造的純前端零上傳 PDF 整理工具。
 - 目標裝置：全裝置工具（行動裝置優先，同時完整支援桌面滑鼠拖曳、鍵盤快捷鍵 `Ctrl/⌘+Z`、`Ctrl/⌘+S`、`?`、`Esc` 與預覽 `←`/`→`）。
-- 發布版本：`v003 · Beta`（依 `docs/REVIEW.md` 完成 Top 3 高槓桿修繕與關鍵體驗修復，維持 `Beta` 標記）。
+- 發布版本：`v004 · Beta`（依 Wave 3 完成底線修繕，維持 `Beta` 標記）。
 
 ## 使用者已確認的偏好、專案例外及原因
 - 使用者授權本輪全權依 Web App 與 UI 專業升級最新 `webapp-kit` 規範（`d6540e5`）、打磨 UI/互動、封存舊版 `v001`、補齊 GitHub Actions CI、提交並推送 `origin main`（發布 GitHub Pages），且維持 `Beta` 標記、`webApps` 公開清單由協調者統一批次同步（本輪不動 `webApps`）。
-- **Beta 標記**：`version.js` 為 `const RELEASE = 'v003';`，頁首低調顯示 `v003 · Beta by TaiOne`。
+- **Beta 標記**：`version.js` 為 `const RELEASE = 'v004';`，頁首低調顯示 `v004 · Beta by TaiOne`。
 - **Beta 語言範圍**：介面優先完整實作 `en` 與 `zh-TW`（其餘語言回退英文）；`tools/directory-names.json` 完整填入 18 語名稱。
 - **R053 分享歸類**：純個人隱私工具，分享按鈕置於「？」說明頁頂端，僅分享公開首頁網址（絕不帶檔案或參數），複製降級顯示不擠動版面且 1.8 秒自動淡出之 Toast。
 - **已捨棄功能（80/20 取捨）**：不提供假壓縮、PDF 轉 Word、OCR 與雲端同步，守住 100% 本機零上傳與零失真。
@@ -26,6 +26,12 @@
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生 `offline.html`（內嵌 CSS、JS、`pdf-lib`、`pdf.min.js`、`pdf.worker.min.js` 及 MIT / Apache-2.0 全文授權），無外部網路依賴，支援 `file://` 直接運作（透過 in-process `window.pdfjsWorker`）。
 - 授權紀錄詳見 `docs/RIGHTS.md`。
+
+## 本次更新（`v004`，2026-12-27，Wave 3 底線修繕）
+- 補齊全域 `[hidden] { display: none !important; }`（R105/R143）。
+- `shareTool()` 原生 `window.prompt()` 改為內嵌 `<dialog id="shareFallbackDialog">`（保留 `#helpDialog` 為首位 `<dialog>`，提供唯讀網址欄位自動選取）。
+- `locales.js` 補齊 `const APP_LANGS = UI_LANGS;`（明確宣告 Beta 期 `en` / `zh-TW` 應用鍵範圍，其餘 16 外殼語系維持回退英文，符合 `stability-lint` 規範）。
+- 升版 `v004`、重建 `offline.html` 並封存 `history/v003.html`；`verify.mjs` 12/12 PASS、`stability-lint` 0 error（2 warn, 1 info）、`stability-smoke` 8/8 PASS。
 
 ## 本次更新（`v003`，2026-12-26，依 `docs/REVIEW.md` Top 3 修繕）
 - **匯入真實檔案自動退場示範頁與無侵入預設**：

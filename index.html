@@ -48,7 +48,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v003</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v004</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -346,6 +346,18 @@
       <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       <a class="more-apps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps" aria-label="Explore more apps by TaiOne (opens in a new tab)">Explore more apps by TaiOne ↗</a>
     </footer>
+  </dialog>
+
+  <dialog id="shareFallbackDialog" aria-labelledby="shareFallbackTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="shareFallbackTitle" data-text="shareBtn">Share this tool</h2>
+      <button id="shareFallbackClose" aria-label="Close">×</button>
+    </form>
+    <p id="shareFallbackHint" data-text="sharePrompt">Copy this link to share Local PDF Forge:</p>
+    <input id="shareFallbackUrl" class="share-fallback-url" type="text" readonly dir="ltr" aria-label="Share URL">
+    <div class="share-fallback-actions">
+      <button id="shareFallbackDone" class="btn btn-primary" type="button" data-text="closeBtn">Close</button>
+    </div>
   </dialog>
 
   <aside id="fatalFallback" class="fatal-fallback" role="alert" aria-live="assertive" hidden>

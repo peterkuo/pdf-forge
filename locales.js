@@ -4,6 +4,7 @@
 // Standard webapp-kit system strings stay in all 18 locales for template compatibility;
 // tools/directory-names.json provides all 18 localized public directory names.
 const UI_LANGS = ['en', 'zh-TW'];
+const APP_LANGS = UI_LANGS;
 
 const messages = {
   "en": {
@@ -535,4 +536,4 @@ function resolveUiLanguage(code) {
   return 'en';
 }
 
-if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage, resolveUiLanguage, UI_LANGS };
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage, resolveUiLanguage, UI_LANGS, APP_LANGS };

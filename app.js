@@ -263,6 +263,9 @@ const el = {
   shareToolBtn: document.getElementById('shareToolBtn'),
   shareStatus: document.getElementById('shareStatus'),
   shareToast: document.getElementById('shareToast'),
+  shareFallbackDialog: document.getElementById('shareFallbackDialog'),
+  shareFallbackUrl: document.getElementById('shareFallbackUrl'),
+  shareFallbackDone: document.getElementById('shareFallbackDone'),
   fatalFallback: document.getElementById('fatalFallback'),
   fatalReloadBtn: document.getElementById('fatalReloadBtn'),
   fatalResetBtn: document.getElementById('fatalResetBtn'),
@@ -1523,7 +1526,12 @@ async function shareTool() {
       return;
     }
   } catch {}
-  window.prompt(dict.sharePrompt, PUBLIC_SHARE_URL);
+  if (el.shareFallbackDialog && el.shareFallbackUrl) {
+    el.shareFallbackUrl.value = PUBLIC_SHARE_URL;
+    if (!el.shareFallbackDialog.open) el.shareFallbackDialog.showModal();
+    el.shareFallbackUrl.focus();
+    el.shareFallbackUrl.select();
+  }
 }
 
 // ---------- Wire Up Events ----------
@@ -1535,6 +1543,14 @@ el.helpDialog.addEventListener('close', () => {
   if (el.shareToast) el.shareToast.classList.remove('show');
 });
 el.shareToolBtn.addEventListener('click', shareTool);
+if (el.shareFallbackDone && el.shareFallbackDialog) {
+  el.shareFallbackDone.addEventListener('click', () => el.shareFallbackDialog.close());
+}
+if (el.shareFallbackDialog) {
+  el.shareFallbackDialog.addEventListener('click', e => {
+    if (e.target === el.shareFallbackDialog) el.shareFallbackDialog.close();
+  });
+}
 
 if (el.fatalReloadBtn) {
   el.fatalReloadBtn.addEventListener('click', () => { history.go(0); });

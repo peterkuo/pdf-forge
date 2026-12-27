@@ -61,6 +61,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   max-width: 100%;
   overflow-x: hidden;
@@ -1599,6 +1603,26 @@ dialog::backdrop {
   transform: translateX(-50%) translateY(0);
 }
 
+.share-fallback-url {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  margin-top: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.share-fallback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 dialog h3 {
   font-size: 14.5px;
   font-weight: 800;
@@ -1983,7 +2007,7 @@ dialog footer .more-apps {
         <div class="brand-text">
           <div class="brand-title-row">
             <strong class="brand-title" id="brandTitle">Local PDF Forge</strong>
-            <small class="release" dir="ltr"><span id="version">v003</span> · Beta by TaiOne</small>
+            <small class="release" dir="ltr"><span id="version">v004</span> · Beta by TaiOne</small>
           </div>
           <span class="brand-sub" data-text="brandSub">Zero-Upload Local PDF Workbench</span>
         </div>
@@ -2479,6 +2503,18 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 
+  <dialog id="shareFallbackDialog" aria-labelledby="shareFallbackTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="shareFallbackTitle" data-text="shareBtn">Share this tool</h2>
+      <button id="shareFallbackClose" aria-label="Close">×</button>
+    </form>
+    <p id="shareFallbackHint" data-text="sharePrompt">Copy this link to share Local PDF Forge:</p>
+    <input id="shareFallbackUrl" class="share-fallback-url" type="text" readonly dir="ltr" aria-label="Share URL">
+    <div class="share-fallback-actions">
+      <button id="shareFallbackDone" class="btn btn-primary" type="button" data-text="closeBtn">Close</button>
+    </div>
+  </dialog>
+
   <aside id="fatalFallback" class="fatal-fallback" role="alert" aria-live="assertive" hidden>
     <div class="fatal-copy">
       <strong id="fatalTitle" data-text="fatalTitle">Something went wrong</strong>
@@ -2491,7 +2527,7 @@ SOFTWARE.</pre></details>
     </div>
   </aside>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 
 </script>
 <script>
@@ -2501,6 +2537,7 @@ const RELEASE = 'v003';
 // Standard webapp-kit system strings stay in all 18 locales for template compatibility;
 // tools/directory-names.json provides all 18 localized public directory names.
 const UI_LANGS = ['en', 'zh-TW'];
+const APP_LANGS = UI_LANGS;
 
 const messages = {
   "en": {
@@ -3032,7 +3069,7 @@ function resolveUiLanguage(code) {
   return 'en';
 }
 
-if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage, resolveUiLanguage, UI_LANGS };
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage, resolveUiLanguage, UI_LANGS, APP_LANGS };
 
 </script>
 <script data-vendor="vendor/pdf-lib.min.js">
@@ -3368,6 +3405,9 @@ const el = {
   shareToolBtn: document.getElementById('shareToolBtn'),
   shareStatus: document.getElementById('shareStatus'),
   shareToast: document.getElementById('shareToast'),
+  shareFallbackDialog: document.getElementById('shareFallbackDialog'),
+  shareFallbackUrl: document.getElementById('shareFallbackUrl'),
+  shareFallbackDone: document.getElementById('shareFallbackDone'),
   fatalFallback: document.getElementById('fatalFallback'),
   fatalReloadBtn: document.getElementById('fatalReloadBtn'),
   fatalResetBtn: document.getElementById('fatalResetBtn'),
@@ -4628,7 +4668,12 @@ async function shareTool() {
       return;
     }
   } catch {}
-  window.prompt(dict.sharePrompt, PUBLIC_SHARE_URL);
+  if (el.shareFallbackDialog && el.shareFallbackUrl) {
+    el.shareFallbackUrl.value = PUBLIC_SHARE_URL;
+    if (!el.shareFallbackDialog.open) el.shareFallbackDialog.showModal();
+    el.shareFallbackUrl.focus();
+    el.shareFallbackUrl.select();
+  }
 }
 
 // ---------- Wire Up Events ----------
@@ -4640,6 +4685,14 @@ el.helpDialog.addEventListener('close', () => {
   if (el.shareToast) el.shareToast.classList.remove('show');
 });
 el.shareToolBtn.addEventListener('click', shareTool);
+if (el.shareFallbackDone && el.shareFallbackDialog) {
+  el.shareFallbackDone.addEventListener('click', () => el.shareFallbackDialog.close());
+}
+if (el.shareFallbackDialog) {
+  el.shareFallbackDialog.addEventListener('click', e => {
+    if (e.target === el.shareFallbackDialog) el.shareFallbackDialog.close();
+  });
+}
 
 if (el.fatalReloadBtn) {
   el.fatalReloadBtn.addEventListener('click', () => { history.go(0); });
