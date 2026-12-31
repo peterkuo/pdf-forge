@@ -156,7 +156,8 @@ const messages = {
     "fatalBody": "Your files remain local in memory. You can dismiss to keep working, reload the page, or reset saved settings.",
     "fatalReload": "Reload",
     "fatalReset": "Reset Settings",
-    "fatalDismiss": "Dismiss"
+    "fatalDismiss": "Dismiss",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -307,7 +308,8 @@ const messages = {
     "fatalBody": "您的檔案仍只存在本機記憶體中。可先關閉提示繼續操作，或重新載入／重設偏好設定。",
     "fatalReload": "重新載入",
     "fatalReset": "重設設定",
-    "fatalDismiss": "關閉"
+    "fatalDismiss": "關閉",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "name": "简体中文", "pastTitle": "历史版本", "pastCurrent": "当前版本",
@@ -323,7 +325,8 @@ const messages = {
     "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
     "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
     "clear": "清除", "checkUpdate": "检查更新并安装", "checking": "检查中…",
-    "latest": "已是最新版。", "updated": "新版已下载，下次打开时生效。", "updateFailed": "更新失败，请检查网络后重试。"
+    "latest": "已是最新版。", "updated": "新版已下载，下次打开时生效。", "updateFailed": "更新失败，请检查网络后重试。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "name": "日本語", "pastTitle": "バージョン履歴", "pastCurrent": "現在のバージョン",
@@ -339,7 +342,8 @@ const messages = {
     "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
     "author": "TaiOne は「台湾」と響きが似ています。", "clear": "クリア",
     "checkUpdate": "更新を確認してインストール", "checking": "確認中…", "latest": "最新のバージョンです。",
-    "updated": "次回起動時に新しいバージョンが適用されます。", "updateFailed": "更新できませんでした。"
+    "updated": "次回起動時に新しいバージョンが適用されます。", "updateFailed": "更新できませんでした。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "name": "한국어", "pastTitle": "버전 기록", "pastCurrent": "현재 버전", "pastHint": "이전 버전은 새 탭에서 열립니다.",
@@ -354,7 +358,8 @@ const messages = {
     "fixedVersion": "HTML 파일은 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
     "author": "TaiOne은 Taiwan과 발음이 비슷해요.", "clear": "초기화",
     "checkUpdate": "업데이트 확인 및 설치", "checking": "확인 중…", "latest": "최신 버전입니다.",
-    "updated": "다음에 열 때 적용됩니다.", "updateFailed": "업데이트에 실패했습니다."
+    "updated": "다음에 열 때 적용됩니다.", "updateFailed": "업데이트에 실패했습니다.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "name": "Español", "pastTitle": "Historial de versiones", "pastCurrent": "Versión actual",
@@ -366,7 +371,8 @@ const messages = {
     "updates": "Pulsa «Buscar e instalar actualizaciones» para actualizar.", "downloadHelp": "Guarda la versión como HTML sin conexión.",
     "fixedVersion": "El archivo HTML no se actualiza automáticamente.", "author": "TaiOne suena a Taiwán.", "clear": "Borrar",
     "checkUpdate": "Buscar e instalar actualizaciones", "checking": "Buscando…", "latest": "Última versión.",
-    "updated": "Se aplicará al volver a abrir.", "updateFailed": "Error al actualizar."
+    "updated": "Se aplicará al volver a abrir.", "updateFailed": "Error al actualizar.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "name": "Português", "pastTitle": "Histórico de versões", "pastCurrent": "Versão atual",
@@ -378,7 +384,8 @@ const messages = {
     "updates": "Toque em “Verificar e instalar atualizações”.", "downloadHelp": "Salva como HTML offline.",
     "fixedVersion": "O arquivo HTML não se atualiza sozinho.", "author": "TaiOne soa como Taiwan.", "clear": "Limpar",
     "checkUpdate": "Verificar e instalar atualizações", "checking": "Verificando…", "latest": "Versão mais recente.",
-    "updated": "Aplicada na próxima abertura.", "updateFailed": "Falha ao atualizar."
+    "updated": "Aplicada na próxima abertura.", "updateFailed": "Falha ao atualizar.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "name": "Français", "pastTitle": "Historique", "pastCurrent": "Version actuelle",
@@ -390,7 +397,8 @@ const messages = {
     "updates": "Choisissez « Rechercher et installer les mises à jour ».", "downloadHelp": "Enregistre en HTML hors ligne.",
     "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement.", "author": "TaiOne sonne comme Taïwan.", "clear": "Effacer",
     "checkUpdate": "Rechercher et installer les mises à jour", "checking": "Vérification…", "latest": "À jour.",
-    "updated": "Appliqué à la prochaine ouverture.", "updateFailed": "Échec."
+    "updated": "Appliqué à la prochaine ouverture.", "updateFailed": "Échec.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "name": "Deutsch", "pastTitle": "Versionsverlauf", "pastCurrent": "Aktuelle Version",
@@ -402,7 +410,8 @@ const messages = {
     "updates": "Wähle „Updates suchen und installieren“.", "downloadHelp": "Speichert als Offline-HTML.",
     "fixedVersion": "Die HTML-Datei aktualisiert sich nie selbst.", "author": "TaiOne klingt wie Taiwan.", "clear": "Löschen",
     "checkUpdate": "Updates suchen und installieren", "checking": "Suche…", "latest": "Aktuell.",
-    "updated": "Beim nächsten Öffnen aktiv.", "updateFailed": "Fehlgeschlagen."
+    "updated": "Beim nächsten Öffnen aktiv.", "updateFailed": "Fehlgeschlagen.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "name": "Italiano", "pastTitle": "Cronologia", "pastCurrent": "Versione attuale",
@@ -414,7 +423,8 @@ const messages = {
     "updates": "Seleziona «Cerca e installa aggiornamenti».", "downloadHelp": "Salva come HTML offline.",
     "fixedVersion": "Il file HTML non si aggiorna da solo.", "author": "TaiOne suona come Taiwan.", "clear": "Azzera",
     "checkUpdate": "Cerca e installa aggiornamenti", "checking": "Verifica…", "latest": "Aggiornata.",
-    "updated": "Attiva alla prossima apertura.", "updateFailed": "Errore."
+    "updated": "Attiva alla prossima apertura.", "updateFailed": "Errore.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "name": "Русский", "pastTitle": "История версий", "pastCurrent": "Текущая версия",
@@ -426,7 +436,8 @@ const messages = {
     "updates": "Нажмите «Проверить и установить обновления».", "downloadHelp": "Сохраняет как офлайн HTML.",
     "fixedVersion": "HTML-файл не обновляется сам.", "author": "TaiOne созвучно с Тайванем.", "clear": "Сброс",
     "checkUpdate": "Проверить и установить обновления", "checking": "Проверка…", "latest": "Последняя версия.",
-    "updated": "Применится при следующем запуске.", "updateFailed": "Ошибка."
+    "updated": "Применится при следующем запуске.", "updateFailed": "Ошибка.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "name": "Türkçe", "pastTitle": "Sürüm geçmişi", "pastCurrent": "Geçerli sürüm",
@@ -438,7 +449,8 @@ const messages = {
     "updates": "“Güncellemeleri denetle ve yükle” seçin.", "downloadHelp": "Çevrimdışı HTML kaydeder.",
     "fixedVersion": "HTML dosyası otomatik güncellenmez.", "author": "TaiOne, Tayvan gibi okunur.", "clear": "Sıfırla",
     "checkUpdate": "Güncellemeleri denetle ve yükle", "checking": "Kontrol…", "latest": "Güncel.",
-    "updated": "Sonraki açılışta etkin.", "updateFailed": "Başarısız."
+    "updated": "Sonraki açılışta etkin.", "updateFailed": "Başarısız.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "name": "العربية", "pastTitle": "سجل الإصدارات", "pastCurrent": "الإصدار الحالي",
@@ -450,7 +462,8 @@ const messages = {
     "updates": "اختر «التحقق من التحديثات وتثبيتها».", "downloadHelp": "يحفظ ملف HTML دون اتصال.",
     "fixedVersion": "ملف HTML لا يتحدث تلقائيًا.", "author": "TaiOne يُشبه تايوان.", "clear": "مسح",
     "checkUpdate": "التحقق من التحديثات وتثبيتها", "checking": "تحقق…", "latest": "الأحدث.",
-    "updated": "يُطبَّق لاحقًا.", "updateFailed": "تعذر التحديث."
+    "updated": "يُطبَّق لاحقًا.", "updateFailed": "تعذر التحديث.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "name": "हिन्दी", "pastTitle": "संस्करण इतिहास", "pastCurrent": "मौजूदा संस्करण",
@@ -462,7 +475,8 @@ const messages = {
     "updates": "“अपडेट देखें और इंस्टॉल करें” चुनें।", "downloadHelp": "ऑफ़लाइन HTML सहेजता है।",
     "fixedVersion": "HTML फ़ाइल अपने आप अपडेट नहीं होती।", "author": "TaiOne ताइवान जैसा लगता है।", "clear": "रीसेट",
     "checkUpdate": "अपडेट देखें और इंस्टॉल करें", "checking": "जाँच…", "latest": "नवीनतम।",
-    "updated": "अगली बार लागू।", "updateFailed": "विफल।"
+    "updated": "अगली बार लागू।", "updateFailed": "विफल।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "name": "বাংলা", "pastTitle": "সংস্করণের ইতিহাস", "pastCurrent": "বর্তমান সংস্করণ",
@@ -474,7 +488,8 @@ const messages = {
     "updates": "“আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন।", "downloadHelp": "অফলাইন HTML সংরক্ষণ করে।",
     "fixedVersion": "HTML ফাইল নিজে আপডেট হয় না।", "author": "TaiOne তাইওয়ানের মতো।", "clear": "মুছুন",
     "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন", "checking": "যাচাই…", "latest": "সর্বশেষ।",
-    "updated": "পরের বার চালু।", "updateFailed": "ব্যর্থ।"
+    "updated": "পরের বার চালু।", "updateFailed": "ব্যর্থ।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "name": "Bahasa Indonesia", "pastTitle": "Riwayat versi", "pastCurrent": "Versi saat ini",
@@ -486,7 +501,8 @@ const messages = {
     "updates": "Pilih “Periksa dan instal pembaruan”.", "downloadHelp": "Menyimpan sebagai HTML offline.",
     "fixedVersion": "File HTML tidak diperbarui otomatis.", "author": "TaiOne terdengar seperti Taiwan.", "clear": "Hapus",
     "checkUpdate": "Periksa dan instal pembaruan", "checking": "Memeriksa…", "latest": "Terbaru.",
-    "updated": "Aktif saat dibuka lagi.", "updateFailed": "Gagal."
+    "updated": "Aktif saat dibuka lagi.", "updateFailed": "Gagal.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "name": "Tiếng Việt", "pastTitle": "Lịch sử phiên bản", "pastCurrent": "Phiên bản hiện tại",
@@ -498,7 +514,8 @@ const messages = {
     "updates": "Chọn “Kiểm tra và cài đặt bản cập nhật”.", "downloadHelp": "Lưu thành HTML ngoại tuyến.",
     "fixedVersion": "Tệp HTML không tự cập nhật.", "author": "TaiOne nghe gần giống Taiwan.", "clear": "Xóa",
     "checkUpdate": "Kiểm tra và cài đặt bản cập nhật", "checking": "Đang kiểm tra…", "latest": "Mới nhất.",
-    "updated": "Áp dụng lần mở sau.", "updateFailed": "Thất bại."
+    "updated": "Áp dụng lần mở sau.", "updateFailed": "Thất bại.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "name": "ไทย", "pastTitle": "ประวัติเวอร์ชัน", "pastCurrent": "เวอร์ชันปัจจุบัน",
@@ -510,7 +527,8 @@ const messages = {
     "updates": "เลือก “ตรวจสอบและติดตั้งการอัปเดต”", "downloadHelp": "บันทึกเป็น HTML ออฟไลน์",
     "fixedVersion": "ไฟล์ HTML ไม่อัปเดตอัตโนมัติ", "author": "TaiOne ออกเสียงคล้ายไต้หวัน", "clear": "ล้าง",
     "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต", "checking": "กำลังตรวจ…", "latest": "ล่าสุดแล้ว",
-    "updated": "ใช้ครั้งถัดไป", "updateFailed": "ล้มเหลว"
+    "updated": "ใช้ครั้งถัดไป", "updateFailed": "ล้มเหลว",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 

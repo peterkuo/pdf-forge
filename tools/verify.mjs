@@ -50,7 +50,7 @@ test('one portable offline file with same version, vendor engines and full licen
   assert.match(read('version.js').trim(), /^const RELEASE = 'v(?:\d{3}|[1-9]\d{3,})';$/);
   assert.ok(html.includes(read('version.js').trim()));
 
-  const appOnly = stripVendors(html).replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/"/g, '');
+  const appOnly = stripVendors(html).replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/"/g, '').replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/feedback\/[^"]*"/g, '');
   const markupOnly = appOnly.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
   assert.doesNotMatch(markupOnly, /\b(?:href|src)\s*=/i);

@@ -32,7 +32,7 @@ export function stripVendors(html) {
 
 export function fixedHTML(html, version, license) {
   const appOnly = stripVendors(html)
-    .replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/"/g, '');
+    .replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/"/g, '').replace(/href="https:\/\/peterkuo\.github\.io\/webApps\/feedback\/[^"]*"/g, '');
   const markupOnly = appOnly.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
   if (!/^v\d{3,}$/.test(version) || !html.includes("const RELEASE = '" + version + "';") ||
